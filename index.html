@@ -3,71 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>2027 금융권 취업전략 · 모바일 워크숍</title>
+  <title>2027 금융권 취업전략 워크숍</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans KR & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
+  <!-- Pretendard 웹폰트 (모던 한글 산세리프) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Font Awesome 아이콘 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
-    // Tailwind 디자인 토큰 설정 (딥 블루 & 레이더 포인트)
+    // Tailwind 디자인 토큰 설정 (Apple 위젯 기반 Bento Grid 팔레트)
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+            sans: ['Pretendard', '"Apple SD Gothic Neo"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            pknu: {
-              DEFAULT: '#0e3a6d',
-              dark: '#082548',
-              light: '#1d4ed8',
-              soft: '#eff6ff',
-            },
-            accent: {
-              DEFAULT: '#0284c7',
-              light: '#38bdf8',
-            },
-            gapred: '#dc2626',
-            gapgold: '#d97706',
+            bento: {
+              bg: '#F5F5F7',
+              card: '#FFFFFF',
+              ink: '#1D1D1F',
+              muted: '#6E6E73',
+              blue: '#0071E3',
+              indigo: '#5856D6',
+              emerald: '#34C759',
+              cur: '#E11D48',
+              tgt: '#D97706',
+            }
           }
         }
       }
     };
   </script>
   <style>
-    /* 부드러운 스크롤 및 모바일 터치 최적화 */
+    /* 기본 스크롤 및 모바일 터치 최적화 */
     html {
       scroll-behavior: smooth;
       -webkit-tap-highlight-color: transparent;
     }
     body {
-      background-color: #e2e8f0;
-      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: #E8E8ED;
+      color: #1D1D1F;
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', system-ui, -apple-system, sans-serif;
     }
-    .no-scrollbar::-webkit-scrollbar {
+    /* Bento Grid 모듈형 카드 공통 스타일 */
+    .bento-card {
+      background-color: #FFFFFF;
+      border-radius: 24px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .bento-card-sm {
+      background-color: #FFFFFF;
+      border-radius: 22px;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+    .bento-interactive {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .bento-interactive:active {
+      transform: scale(0.98);
+    }
+    /* 입력 폼 공통 스타일 */
+    .bento-input {
+      background-color: #F5F5F7;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 14px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .bento-input:focus {
+      background-color: #FFFFFF;
+      border-color: #0071E3;
+      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+      outline: none;
+    }
+    /* 역량 슬라이더 스타일 */
+    input[type="range"].slider-cur {
+      accent-color: #E11D48;
+      height: 6px;
+    }
+    input[type="range"].slider-tgt {
+      accent-color: #D97706;
+      height: 6px;
+    }
+    /* 오답 입력 시 흔들림 애니메이션 */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    /* details 기본 화살표 제거 */
+    summary::-webkit-details-marker {
       display: none;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    /* 모바일 슬라이더 터치 영역 확대 */
-    input[type="range"].slider-red {
-      accent-color: #dc2626;
-      height: 6px;
-    }
-    input[type="range"].slider-gold {
-      accent-color: #d97706;
-      height: 6px;
-    }
-    /* 인쇄용(PDF 저장) 스타일 */
+    /* 인쇄/PDF 저장 전용 스타일 */
     @media print {
       body {
-        background-color: #ffffff !important;
+        background-color: #FFFFFF !important;
       }
       .no-print {
         display: none !important;
@@ -76,175 +114,252 @@
         display: block !important;
         position: static !important;
         width: 100% !important;
-        box-shadow: none !important;
         padding: 0 !important;
       }
       #app-shell {
         max-width: 100% !important;
         box-shadow: none !important;
+        background: #FFFFFF !important;
         min-height: auto !important;
       }
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body class="antialiased">
 
-  <!-- 모바일 앱 컨테이너 -->
-  <div id="app-shell" class="max-w-md mx-auto min-h-screen bg-[#f7f6f2] shadow-2xl relative flex flex-col">
+  <!-- 모바일 퍼스트 중앙 컨테이너 (최대 480px) -->
+  <div id="app-shell" class="max-w-[480px] mx-auto min-h-screen bg-bento-bg shadow-2xl relative flex flex-col">
 
     <!-- ===================================================== -->
-    <!-- 진입 시 제목 페이지 (랜딩 화면) -->
+    <!-- 1. 입장 코드 잠금 화면 (5059 / Bento 스타일) -->
     <!-- ===================================================== -->
-    <section id="landing-screen" class="no-print flex-1 flex flex-col justify-between bg-gradient-to-b from-pknu via-[#0c315e] to-pknu-dark text-white px-6 py-10">
-      <div class="space-y-6 pt-4">
-        <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur px-3 py-1 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-sky-300"></span>
-          <span class="text-[11px] font-bold tracking-wide text-sky-100">2027 FINANCIAL CAREER WORKSHOP</span>
-        </div>
-
-        <div class="space-y-3">
-          <h1 class="text-3xl font-black tracking-tight leading-snug">
-            2027 금융권<br>
-            <span class="text-sky-300">취업전략 워크숍</span>
-          </h1>
-          <p class="text-sm text-sky-100/90 leading-relaxed">
-            최신 채용 트렌드 퀴즈부터 나만의 강점·직무·목표 기관 분석, 실시간 역량 진단과 1·3·6개월 로드맵까지 한 번에 완성하세요.
+    <div id="access-lock-screen" class="no-print fixed inset-0 z-50 flex items-center justify-center p-5 bg-bento-bg/95 backdrop-blur-md">
+      <div id="access-lock-card" class="bento-card w-full max-w-[380px] p-7 space-y-6">
+        <div class="text-center space-y-2.5">
+          <div class="w-14 h-14 rounded-[18px] bg-[#0071E3]/10 text-bento-blue flex items-center justify-center mx-auto">
+            <i class="fa-solid fa-lock text-xl"></i>
+          </div>
+          <p class="text-[11px] font-bold tracking-widest text-bento-blue uppercase">2027 FINANCIAL CAREER</p>
+          <h2 class="text-xl font-extrabold tracking-tight text-bento-ink">2027 금융권 취업전략 워크숍</h2>
+          <p class="text-xs text-bento-muted leading-relaxed">
+            강사님이 안내한 4자리 입장 코드를 입력해 주세요.
           </p>
         </div>
 
-        <!-- 핵심 활동 안내 카드 -->
-        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-4 space-y-3">
-          <div class="flex items-start gap-3">
-            <div class="w-8 h-8 rounded-xl bg-sky-400/20 text-sky-200 flex items-center justify-center shrink-0 mt-0.5">
-              <i class="fa-solid fa-circle-question text-sm"></i>
+        <div class="space-y-3">
+          <input
+            id="access-code-input"
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            autocomplete="one-time-code"
+            placeholder="••••"
+            class="bento-input w-full text-center text-2xl font-extrabold tracking-[0.65em] py-4 px-4 text-bento-ink placeholder-slate-300"
+          >
+          <p id="access-error-msg" class="hidden text-xs text-bento-cur font-semibold text-center leading-snug">
+            입장 코드가 올바르지 않습니다. 4자리 숫자를 다시 확인해 주세요.
+          </p>
+          <button
+            type="button"
+            onclick="verifyAccessCode()"
+            class="bento-interactive w-full py-4 rounded-2xl bg-bento-blue hover:bg-[#0062C4] text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2"
+          >
+            <span>워크숍 입장하기</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <p class="text-[10.5px] text-center text-bento-muted/80 pt-3 border-t border-slate-100">
+          © 2026 My Communication. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 2. Bento Grid 홈 / 타이틀 대시보드 (진입 화면) -->
+    <!-- ===================================================== -->
+    <section id="landing-screen" class="no-print flex-1 flex flex-col justify-between px-4 pt-6 pb-8">
+      <div class="space-y-4">
+        <!-- 상단 상태 뱃지 -->
+        <div class="flex items-center justify-between px-1">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-bento-blue bg-white px-3 py-1.5 rounded-full border border-black/5 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-bento-emerald"></span>
+            2027 FINANCIAL WORKSHOP
+          </span>
+          <span class="text-[11px] font-semibold text-bento-muted">모바일 워크북</span>
+        </div>
+
+        <!-- 2열 Bento Grid 대시보드 -->
+        <div class="grid grid-cols-2 gap-3.5">
+
+          <!-- Hero Bento Card (2열 전체) -->
+          <div class="col-span-2 bento-card p-6 space-y-4 relative overflow-hidden">
+            <div class="space-y-2">
+              <h1 class="text-[26px] font-extrabold tracking-tight text-bento-ink leading-[1.22]">
+                2027 금융권<br>
+                <span class="text-bento-blue">취업전략 워크숍</span>
+              </h1>
+              <p class="text-xs text-bento-muted leading-relaxed">
+                최신 채용 트렌드 퀴즈부터 나만의 강점·직무·목표 기관 분석, 실시간 역량 격차 진단과 1·3·6개월 로드맵까지 한 번에 완성합니다.
+              </p>
             </div>
-            <div>
-              <p class="text-xs font-extrabold text-white">트렌드 퀴즈 (총 10문항)</p>
-              <p class="text-[11px] text-sky-100/80 mt-0.5">오프닝 OX 5문항 + 마무리 트렌드 매칭 5문항</p>
+            <!-- 전체 워크숍 진행률 위젯 -->
+            <div class="bg-bento-bg rounded-2xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between text-[11.5px]">
+                <span class="font-bold text-bento-ink">전체 워크숍 진행률</span>
+                <span id="home-progress-text" class="font-extrabold text-bento-blue">0%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                <div id="home-progress-bar" class="h-full bg-bento-emerald rounded-full transition-all duration-300" style="width: 0%;"></div>
+              </div>
             </div>
           </div>
-          <div class="flex items-start gap-3">
-            <div class="w-8 h-8 rounded-xl bg-sky-400/20 text-sky-200 flex items-center justify-center shrink-0 mt-0.5">
-              <i class="fa-solid fa-chart-simple text-sm"></i>
+
+          <!-- Interactive Tile 1 (1열): 트렌드 퀴즈 위젯 -->
+          <button type="button" onclick="enterApp('quiz')" class="col-span-1 bento-card-sm bento-interactive p-4.5 p-5 text-left flex flex-col justify-between min-h-[156px]">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-10 h-10 rounded-2xl bg-[#0071E3]/10 text-bento-blue flex items-center justify-center">
+                <i class="fa-solid fa-circle-question text-base"></i>
+              </div>
+              <span id="home-quiz-badge" class="text-[11px] font-extrabold text-bento-blue bg-[#0071E3]/10 px-2.5 py-0.5 rounded-full">0/10</span>
             </div>
-            <div>
-              <p class="text-xs font-extrabold text-white">5단계 자동 연계 워크시트</p>
-              <p class="text-[11px] text-sky-100/80 mt-0.5">강점 발견 → Job Fit → 기관 분석 → 역량 격차 진단 → 로드맵</p>
+            <div class="space-y-1 pt-4">
+              <h2 class="text-[15px] font-extrabold text-bento-ink">트렌드 퀴즈</h2>
+              <p class="text-[11px] text-bento-muted leading-snug">오프닝 OX 5 +<br>트렌드 매칭 5</p>
+            </div>
+          </button>
+
+          <!-- Interactive Tile 2 (1열): 5단계 워크시트 위젯 -->
+          <button type="button" onclick="enterApp('worksheet')" class="col-span-1 bento-card-sm bento-interactive p-5 text-left flex flex-col justify-between min-h-[156px]">
+            <div class="flex items-center justify-between w-full">
+              <div class="w-10 h-10 rounded-2xl bg-[#5856D6]/10 text-bento-indigo flex items-center justify-center">
+                <i class="fa-solid fa-layer-group text-base"></i>
+              </div>
+              <span id="home-ws-badge" class="text-[11px] font-extrabold text-bento-indigo bg-[#5856D6]/10 px-2.5 py-0.5 rounded-full">0/5</span>
+            </div>
+            <div class="space-y-1 pt-4">
+              <h2 class="text-[15px] font-extrabold text-bento-ink">5단계 워크시트</h2>
+              <p class="text-[11px] text-bento-muted leading-snug">강점·직무·기관·<br>역량진단·로드맵</p>
+            </div>
+          </button>
+
+          <!-- Status Bento Card (2열): 실시간 목표 직무 & 우선 보완역량 요약 위젯 -->
+          <div class="col-span-2 bento-card-sm p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-bento-ink flex items-center gap-1.5">
+                <i class="fa-solid fa-compass text-bento-indigo"></i>
+                나의 현재 전략 요약
+              </span>
+              <span class="text-[10.5px] font-semibold text-bento-muted">자동 업데이트</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-bento-bg rounded-2xl p-3 space-y-1">
+                <p class="text-[10px] font-bold text-bento-muted">목표 업권 · 직무</p>
+                <p id="home-summary-job" class="text-xs font-extrabold text-bento-ink truncate">미설정</p>
+              </div>
+              <div class="bg-bento-bg rounded-2xl p-3 space-y-1">
+                <p class="text-[10px] font-bold text-bento-muted">우선 보완역량</p>
+                <p id="home-summary-skill" class="text-xs font-extrabold text-bento-blue truncate">미선택</p>
+              </div>
             </div>
           </div>
-          <div class="flex items-start gap-3">
-            <div class="w-8 h-8 rounded-xl bg-sky-400/20 text-sky-200 flex items-center justify-center shrink-0 mt-0.5">
-              <i class="fa-solid fa-paper-plane text-sm"></i>
+
+          <!-- Quick Report Tile (2열): 내 리포트 보기 · 공유 -->
+          <button type="button" onclick="openReportModal()" class="col-span-2 bento-card-sm bento-interactive p-4.5 px-5 py-4 flex items-center justify-between bg-bento-ink text-white border-0">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-2xl bg-white/15 flex items-center justify-center text-white">
+                <i class="fa-solid fa-file-export text-sm"></i>
+              </div>
+              <div class="text-left">
+                <p class="text-sm font-extrabold">내 리포트 보기 · 공유</p>
+                <p class="text-[11px] text-slate-300">카톡 · 메일 · 텍스트 복사 · PDF 저장</p>
+              </div>
             </div>
-            <div>
-              <p class="text-xs font-extrabold text-white">개인 리포트 저장 · 공유</p>
-              <p class="text-[11px] text-sky-100/80 mt-0.5">작성 내용은 자동 저장되며 카톡·메일·PDF로 보관 가능</p>
-            </div>
-          </div>
+            <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+          </button>
+
         </div>
       </div>
 
-      <!-- 시작 버튼 영역 -->
-      <div class="space-y-2.5 pt-8">
-        <button type="button" onclick="enterApp('quiz')" class="w-full py-4 rounded-2xl bg-white text-pknu text-sm font-black shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-play"></i>
-          <span>트렌드 퀴즈로 시작하기</span>
-        </button>
-        <button type="button" onclick="enterApp('worksheet')" class="w-full py-3.5 rounded-2xl bg-white/15 text-white border border-white/25 text-xs font-extrabold active:scale-[0.98] transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-pen-to-square"></i>
-          <span>5단계 워크시트 바로가기</span>
-        </button>
-        <p class="text-[10.5px] text-center text-sky-200/75 pt-1">
-          은행 · 증권 · 보험 · 금융공기업 취업 준비 공용 모바일 워크북
-        </p>
-      </div>
+      <!-- 하단 푸터 -->
+      <footer class="text-center pt-8 text-[11px] text-bento-muted">
+        © 2026 My Communication. All Rights Reserved.
+      </footer>
     </section>
 
     <!-- ===================================================== -->
-    <!-- 메인 활동 앱 뷰 (진입 후 표시) -->
+    <!-- 3. 메인 활동 앱 뷰 (고정 헤더 + 최상단 세그먼트 탭) -->
     <!-- ===================================================== -->
     <div id="main-app-view" class="hidden flex-1 flex flex-col pb-10">
 
-      <!-- 상단 고정 헤더 (퀴즈·워크시트 탭 최상단 배치) -->
-      <header class="no-print sticky top-0 z-30 bg-pknu text-white shadow-md rounded-b-2xl overflow-hidden">
-        <!-- 최상단 퀴즈 / 워크시트 선택 탭 -->
-        <div class="bg-pknu-dark px-3 pt-2.5 pb-2">
-          <div class="grid grid-cols-2 gap-1.5 bg-white/10 p-1 rounded-xl">
-            <button type="button" onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-extrabold bg-white text-pknu shadow-sm transition">
-              <i class="fa-solid fa-circle-question"></i>
-              <span>트렌드 퀴즈</span>
+      <!-- 상단 고정 헤더 & 세그먼트 탭 -->
+      <header class="no-print sticky top-0 z-30 bg-bento-bg/90 backdrop-blur-md border-b border-black/5 px-4 pt-3 pb-3 space-y-2.5">
+        <!-- 헤더 바: 홈 아이콘 + 타이틀 + 내 리포트 필 버튼 -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="goToLanding()" aria-label="홈으로" class="bento-interactive w-9 h-9 rounded-full bg-white border border-black/5 shadow-sm flex items-center justify-center text-bento-ink">
+              <i class="fa-solid fa-house text-xs"></i>
             </button>
-            <button type="button" onclick="switchTab('worksheet')" id="nav-worksheet" class="nav-btn flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-bold text-sky-100 hover:bg-white/10 transition">
-              <i class="fa-solid fa-pen-to-square"></i>
-              <span>5단계 워크시트</span>
-            </button>
+            <div>
+              <p class="text-[10px] font-bold text-bento-muted leading-none">2027 FINANCIAL WORKSHOP</p>
+              <h1 class="text-sm font-extrabold text-bento-ink tracking-tight mt-0.5">2027 금융권 취업전략</h1>
+            </div>
           </div>
+          <button type="button" onclick="openReportModal()" class="bento-interactive flex items-center gap-1.5 bg-bento-ink text-white text-xs font-bold px-3.5 py-2 rounded-full shadow-sm">
+            <i class="fa-solid fa-file-lines text-[11px]"></i>
+            <span>내 리포트</span>
+          </button>
         </div>
 
-        <!-- 타이틀 및 리포트/진행률 바 -->
-        <div class="px-4 py-3">
-          <div class="flex items-center justify-between">
-            <button type="button" onclick="goToLanding()" class="text-left group">
-              <span class="inline-block text-[10px] font-bold tracking-wide text-sky-200">
-                <i class="fa-solid fa-house mr-1 text-[9px]"></i>2027 금융권 취업전략 워크숍
-              </span>
-              <h1 class="text-base font-extrabold tracking-tight leading-tight group-hover:text-sky-200 transition">
-                2027 금융권 취업전략
-              </h1>
-            </button>
-            <button id="btn-open-report" type="button" class="flex items-center gap-1.5 bg-white text-pknu text-xs font-bold px-3 py-2 rounded-xl shadow-sm active:scale-95 transition">
-              <i class="fa-solid fa-file-export"></i>
-              <span>내 리포트</span>
-            </button>
-          </div>
-          <!-- 전체 5단계 워크시트 진행률 바 -->
-          <div class="mt-2.5 bg-white/10 rounded-xl px-3 py-1.5">
-            <div class="flex justify-between items-center text-[10.5px] text-sky-100 mb-1">
-              <span>나의 5단계 워크시트 완성도</span>
-              <span id="progress-text" class="font-bold text-white">0% (0/5 단계)</span>
-            </div>
-            <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
-              <div id="progress-bar" class="h-full bg-sky-300 rounded-full transition-all duration-300" style="width: 0%;"></div>
-            </div>
-          </div>
+        <!-- 최상단 세그먼트 필 탭: 트렌드 퀴즈 / 5단계 워크시트 -->
+        <div class="grid grid-cols-2 gap-1 bg-slate-200/75 p-1 rounded-full">
+          <button type="button" onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn py-2 rounded-full text-xs font-extrabold bg-white text-bento-ink shadow-sm transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-circle-question text-bento-blue"></i>
+            <span>트렌드 퀴즈</span>
+          </button>
+          <button type="button" onclick="switchTab('worksheet')" id="nav-worksheet" class="nav-btn py-2 rounded-full text-xs font-bold text-bento-muted transition flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-layer-group"></i>
+            <span>5단계 워크시트</span>
+          </button>
         </div>
       </header>
 
       <!-- 메인 콘텐츠 영역 -->
-      <main class="no-print flex-1 px-4 pt-4 space-y-5">
+      <main class="no-print flex-1 px-4 pt-4 space-y-4">
 
         <!-- ================================================= -->
-        <!-- TAB 1: 트렌드 퀴즈 (오프닝 OX + 마무리 트렌드 매칭) -->
+        <!-- TAB 1: 트렌드 퀴즈 (오프닝 OX 5 + 트렌드 매칭 5) -->
         <!-- ================================================= -->
         <section id="tab-quiz" class="tab-panel space-y-4">
-          <!-- 퀴즈 유형 전환 및 점수 바 -->
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/70 space-y-3">
-            <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-              <button type="button" id="quiz-mode-ox" onclick="setQuizMode('ox')" class="py-2.5 rounded-xl text-xs font-extrabold transition bg-pknu text-white">
+          <!-- 퀴즈 서브탭 & 실시간 점수 Bento 카드 -->
+          <div class="bento-card-sm p-4 space-y-3">
+            <div class="grid grid-cols-2 gap-1.5 bg-bento-bg p-1 rounded-2xl">
+              <button type="button" id="quiz-mode-ox" onclick="setQuizMode('ox')" class="py-2.5 rounded-xl text-xs font-extrabold transition bg-bento-blue text-white shadow-sm">
                 오프닝 OX (5)
               </button>
-              <button type="button" id="quiz-mode-match" onclick="setQuizMode('match')" class="py-2.5 rounded-xl text-xs font-extrabold transition text-slate-500">
+              <button type="button" id="quiz-mode-match" onclick="setQuizMode('match')" class="py-2.5 rounded-xl text-xs font-bold transition text-bento-muted">
                 트렌드 매칭 (5)
               </button>
             </div>
             <div class="flex items-center justify-between px-1">
               <div class="flex items-center gap-2 text-xs">
-                <span class="font-bold text-slate-500">정답 현황</span>
-                <span id="quiz-score-display" class="font-black text-pknu bg-pknu-soft px-2.5 py-0.5 rounded-full">0 / 5</span>
+                <span class="font-bold text-bento-muted">현재 정답 수</span>
+                <span id="quiz-score-display" class="font-extrabold text-bento-blue bg-[#0071E3]/10 px-2.5 py-0.5 rounded-full">0 / 5</span>
               </div>
-              <button type="button" onclick="resetCurrentQuiz()" class="text-[11px] font-bold text-slate-500 hover:text-pknu flex items-center gap-1">
+              <button type="button" onclick="resetCurrentQuiz()" class="text-[11px] font-bold text-bento-muted hover:text-bento-ink flex items-center gap-1">
                 <i class="fa-solid fa-rotate-left text-[10px]"></i>
                 <span>다시 풀기</span>
               </button>
             </div>
           </div>
 
-          <!-- 퀴즈 카드 목록 컨테이너 -->
+          <!-- 퀴즈 카드 목록 -->
           <div id="quiz-container" class="space-y-3.5"></div>
 
-          <!-- 워크시트 이동 버튼 -->
+          <!-- 워크시트 바로가기 버튼 -->
           <div class="pt-1">
-            <button type="button" onclick="switchTab('worksheet')" class="w-full py-3.5 rounded-2xl bg-pknu text-white text-xs font-extrabold shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
+            <button type="button" onclick="switchTab('worksheet')" class="bento-interactive w-full py-3.5 rounded-2xl bg-bento-blue text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-2">
               <span>5단계 워크시트로 이동하기</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
@@ -256,38 +371,35 @@
         <!-- ================================================= -->
         <section id="tab-worksheet" class="tab-panel hidden space-y-4">
 
-          <!-- 작성자 기본 정보 카드 -->
-          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/70">
-            <div class="grid grid-cols-3 gap-2">
-              <input type="text" data-field="name" placeholder="이름" class="ws-input w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu focus:bg-white">
-              <input type="text" data-field="dept" placeholder="학과/전공" class="ws-input w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu focus:bg-white">
-              <input type="text" data-field="grade" placeholder="학년" class="ws-input w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu focus:bg-white">
-            </div>
-          </div>
-
-          <!-- 5단계 스텝 네비게이션 -->
-          <div class="bg-white rounded-2xl p-2 shadow-sm border border-slate-200/70">
-            <div class="grid grid-cols-5 gap-1">
-              <button type="button" id="step-tab-1" onclick="setWsStep(1)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-xl text-[10px] font-extrabold bg-pknu text-white shadow-sm transition">
+          <!-- 5단계 필 네비게이터 + 진행률 Bento 카드 -->
+          <div class="bento-card-sm p-3.5 space-y-3">
+            <div class="grid grid-cols-5 gap-1.5">
+              <button type="button" id="step-tab-1" onclick="setWsStep(1)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-2xl text-[10.5px] font-extrabold bg-bento-blue text-white shadow-sm transition">
                 <span class="text-[9px] opacity-80">01</span>
                 <span>강점</span>
               </button>
-              <button type="button" id="step-tab-2" onclick="setWsStep(2)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-xl text-[10px] font-bold text-slate-500 bg-slate-50 transition">
+              <button type="button" id="step-tab-2" onclick="setWsStep(2)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-2xl text-[10.5px] font-bold text-bento-muted bg-bento-bg transition">
                 <span class="text-[9px] opacity-80">02</span>
                 <span>Job Fit</span>
               </button>
-              <button type="button" id="step-tab-3" onclick="setWsStep(3)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-xl text-[10px] font-bold text-slate-500 bg-slate-50 transition">
+              <button type="button" id="step-tab-3" onclick="setWsStep(3)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-2xl text-[10.5px] font-bold text-bento-muted bg-bento-bg transition">
                 <span class="text-[9px] opacity-80">03</span>
                 <span>기관분석</span>
               </button>
-              <button type="button" id="step-tab-4" onclick="setWsStep(4)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-xl text-[10px] font-bold text-slate-500 bg-slate-50 transition">
+              <button type="button" id="step-tab-4" onclick="setWsStep(4)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-2xl text-[10.5px] font-bold text-bento-muted bg-bento-bg transition">
                 <span class="text-[9px] opacity-80">04</span>
                 <span>역량진단</span>
               </button>
-              <button type="button" id="step-tab-5" onclick="setWsStep(5)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-xl text-[10px] font-bold text-slate-500 bg-slate-50 transition">
+              <button type="button" id="step-tab-5" onclick="setWsStep(5)" class="ws-step-tab flex flex-col items-center py-2 px-1 rounded-2xl text-[10.5px] font-bold text-bento-muted bg-bento-bg transition">
                 <span class="text-[9px] opacity-80">05</span>
                 <span>로드맵</span>
               </button>
+            </div>
+            <!-- 작성자 기본 정보 (컴팩트 3열) -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <input type="text" data-field="name" placeholder="이름" class="ws-input bento-input w-full text-xs px-3 py-2">
+              <input type="text" data-field="dept" placeholder="전공" class="ws-input bento-input w-full text-xs px-3 py-2">
+              <input type="text" data-field="grade" placeholder="학년" class="ws-input bento-input w-full text-xs px-3 py-2">
             </div>
           </div>
 
@@ -295,97 +407,98 @@
           <!-- STEP 01: 나의 전공과 강점 발견 -->
           <!-- ================================================= -->
           <div id="ws-step-1" class="ws-step-panel space-y-4">
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3.5">
+            <div class="bento-card p-5 space-y-4">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold text-pknu bg-pknu-soft px-2.5 py-0.5 rounded-full">STEP 01</span>
-                <span class="text-[10px] font-bold text-slate-400">강점과 근거 경험 정리</span>
+                <span class="text-[11px] font-extrabold text-bento-blue bg-[#0071E3]/10 px-3 py-1 rounded-full">STEP 01</span>
+                <span class="text-[11px] font-semibold text-bento-muted">강점과 근거 경험 정리</span>
               </div>
               <div>
-                <h2 class="text-base font-extrabold text-slate-900">나의 전공과 강점 발견</h2>
-                <p class="text-xs text-slate-500 mt-0.5">팀 전체가 한 일과 내가 직접 맡은 행동을 구분해 기록하세요. 작성한 강점과 근거는 02단계로 자동 연결됩니다.</p>
+                <h2 class="text-lg font-extrabold text-bento-ink">나의 전공과 강점 발견</h2>
+                <p class="text-xs text-bento-muted mt-1 leading-relaxed">
+                  팀 전체가 한 일과 내가 직접 맡은 행동을 구분해 적으세요. 작성한 강점과 근거는 02단계로 자동 반영됩니다.
+                </p>
               </div>
 
-              <div class="space-y-3">
+              <div class="space-y-3.5">
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">전공과 관심 분야</label>
-                  <textarea rows="2" data-field="s1_major" placeholder="예: 사회학 전공 / 금융 소비자 보호 및 고객경험(CX) 개선 분야에 관심" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu focus:ring-2 focus:ring-pknu/15"></textarea>
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">전공과 관심 분야</label>
+                  <textarea rows="2" data-field="s1_major" placeholder="예: 사회학 전공 / 금융 소비자 보호 및 고객경험(CX) 개선 분야" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">수업·활동 경험 한 가지</label>
-                  <textarea rows="2" data-field="s1_exp" placeholder="예: 학생회 행사 신청 안내 및 참가자 문의 응대 / 전공 팀프로젝트 설문조사" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu focus:ring-2 focus:ring-pknu/15"></textarea>
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">수업·활동 경험 한 가지</label>
+                  <textarea rows="2" data-field="s1_exp" placeholder="예: 학생회 행사 신청 안내 및 참가자 문의 응대 / 전공 팀프로젝트 설문조사" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">내가 직접 한 행동</label>
-                  <textarea rows="2" data-field="s1_action" placeholder="예: 반복된 질문 40건을 유형별로 분류하고 신청 절차 안내문을 재작성함" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu focus:ring-2 focus:ring-pknu/15"></textarea>
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">내가 직접 한 행동</label>
+                  <textarea rows="2" data-field="s1_action" placeholder="예: 반복된 질문 40건을 유형별로 분류하고 신청 절차 안내문을 재작성함" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">결과와 확인 근거</label>
-                  <textarea rows="2" data-field="s1_evidence" placeholder="예: 수정 전후 안내문 비교표, 문의 40건 분류 엑셀 시트 보유" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu focus:ring-2 focus:ring-pknu/15"></textarea>
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">결과와 확인 근거</label>
+                  <textarea rows="2" data-field="s1_evidence" placeholder="예: 수정 전후 안내문 비교표, 문의 40건 분류 엑셀 시트 보유" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">금융 직무에 쓸 강점</label>
-                  <textarea rows="2" data-field="s1_strength" placeholder="예: 복잡한 조건과 절차를 고객 눈높이에 맞춰 정확하고 쉽게 설명하는 역량" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu focus:ring-2 focus:ring-pknu/15"></textarea>
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">금융 직무에 쓸 강점</label>
+                  <textarea rows="2" data-field="s1_strength" placeholder="예: 복잡한 조건과 절차를 고객 눈높이에 맞춰 정확하고 쉽게 설명하는 역량" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
               </div>
 
-              <div class="pt-2">
-                <button type="button" onclick="goNextFromStep1()" class="w-full py-3.5 rounded-xl bg-pknu text-white text-xs font-extrabold shadow-sm active:scale-[0.99] transition flex items-center justify-center gap-2">
-                  <span>강점·근거 가지고 02단계로 이동</span>
-                  <i class="fa-solid fa-arrow-right"></i>
-                </button>
-              </div>
+              <button type="button" onclick="goNextFromStep1()" class="bento-interactive w-full py-3.5 rounded-2xl bg-bento-blue text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-2">
+                <span>강점·근거 가지고 02단계로 이동</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </div>
 
           <!-- ================================================= -->
           <!-- STEP 02: My Financial Job Fit -->
           <!-- ================================================= -->
-          <div id="ws-step-2" class="ws-step-panel hidden space-y-4">
-            <!-- 01단계에서 자동 반영된 배너 -->
-            <div class="bg-pknu-soft border border-blue-200 rounded-2xl p-3.5 space-y-1.5">
+          <div id="ws-step-2" class="ws-step-panel hidden space-y-3.5">
+            <!-- 01단계 자동 연계 Bento 배너 -->
+            <div class="bento-card-sm p-4 bg-[#0071E3]/[0.04] border-[#0071E3]/15 space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold text-pknu"><i class="fa-solid fa-link mr-1"></i>01단계에서 자동 반영됨</span>
-                <button type="button" onclick="setWsStep(1)" class="text-[10px] font-bold text-accent underline">수정</button>
+                <span class="text-[11px] font-extrabold text-bento-blue"><i class="fa-solid fa-link mr-1"></i>01단계에서 자동 반영됨</span>
+                <button type="button" onclick="setWsStep(1)" class="text-[11px] font-bold text-bento-muted underline">수정</button>
               </div>
-              <p class="text-xs text-slate-800"><strong>나의 강점:</strong> <span id="carry-s1-strength" class="text-slate-600">(01단계 미작성)</span></p>
-              <p class="text-xs text-slate-800"><strong>근거 경험:</strong> <span id="carry-s1-evidence" class="text-slate-600">(01단계 미작성)</span></p>
+              <p class="text-xs text-bento-ink"><strong>나의 강점:</strong> <span id="carry-s1-strength" class="text-bento-muted">(01단계 미작성)</span></p>
+              <p class="text-xs text-bento-ink"><strong>근거 경험:</strong> <span id="carry-s1-evidence" class="text-bento-muted">(01단계 미작성)</span></p>
             </div>
 
-            <!-- 필요할 때만 펼쳐 보는 업권·전공별 직무 요약 -->
-            <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-              <summary class="px-4 py-3 text-xs font-extrabold text-pknu cursor-pointer flex items-center justify-between select-none list-none">
-                <span><i class="fa-regular fa-lightbulb text-amber-500 mr-1.5"></i>업권별 직무 · 전공 연결 요약 참고</span>
-                <span class="text-[10px] font-bold text-slate-400">펼치기 ▾</span>
+            <!-- 접이식 참고 Bento 카드: 4대 업권 · 전공별 직무 요약 -->
+            <details class="bento-card-sm overflow-hidden">
+              <summary class="px-4 py-3.5 text-xs font-extrabold text-bento-ink cursor-pointer flex items-center justify-between select-none">
+                <span><i class="fa-regular fa-lightbulb text-amber-500 mr-1.5"></i>4대 업권 · 전공별 직무 요약 보기</span>
+                <span class="text-[10.5px] font-bold text-bento-blue">펼치기 ▾</span>
               </summary>
-              <div class="px-4 pb-3.5 pt-1 border-t border-slate-100 space-y-2.5 text-[11px] text-slate-600">
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2.5 text-[11.5px] text-bento-muted leading-relaxed">
                 <div class="space-y-1">
-                  <p class="font-extrabold text-slate-800">4대 업권 주요 직무</p>
-                  <p>• <strong class="text-pknu">은행:</strong> 개인금융(상담), 기업금융, 여신심사</p>
-                  <p>• <strong class="text-pknu">증권:</strong> PB(자산관리), 리서치, 본사영업·IB</p>
-                  <p>• <strong class="text-pknu">보험:</strong> 인수심사(U/W), 보상관리, 영업관리·상품기획</p>
-                  <p>• <strong class="text-pknu">금융공기업:</strong> 정책금융 행정·통계, 보증심사, 채권관리</p>
+                  <p class="font-extrabold text-bento-ink">4대 업권 주요 직무</p>
+                  <p>• <strong class="text-bento-ink">은행:</strong> 개인금융(상담), 기업금융, 여신심사</p>
+                  <p>• <strong class="text-bento-ink">증권:</strong> PB(자산관리), 리서치, 본사영업·IB</p>
+                  <p>• <strong class="text-bento-ink">보험:</strong> 인수심사(U/W), 보상관리, 영업관리·상품기획</p>
+                  <p>• <strong class="text-bento-ink">금융공기업:</strong> 정책금융 행정·통계, 보증심사, 채권관리</p>
                 </div>
                 <div class="space-y-1 pt-2 border-t border-slate-100">
-                  <p class="font-extrabold text-slate-800">인문사회계열 전공 강점 연결</p>
-                  <p>• <strong>어문·인문:</strong> 고객상담·글로벌·금융 콘텐츠</p>
-                  <p>• <strong>사회·심리:</strong> 고객경험(CX)·마케팅·고객관리</p>
-                  <p>• <strong>행정·정치·법:</strong> 정책금융·준법지원·내부통제</p>
-                  <p>• <strong>경제·경영:</strong> 기업금융·자산관리·신용분석</p>
+                  <p class="font-extrabold text-bento-ink">전공 계열별 직무 연결</p>
+                  <p>• <strong>어문·인문:</strong> 고객상담 · 글로벌 업무 · 금융 콘텐츠</p>
+                  <p>• <strong>사회·심리:</strong> 고객경험(CX) · 마케팅 · 고객관리</p>
+                  <p>• <strong>행정·정치·법:</strong> 정책금융 · 준법지원 · 내부통제</p>
+                  <p>• <strong>경제·경영:</strong> 기업금융 · 자산관리 · 신용분석</p>
                 </div>
               </div>
             </details>
 
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3">
+            <!-- 02단계 입력 카드 -->
+            <div class="bento-card p-5 space-y-3.5">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold text-pknu bg-pknu-soft px-2.5 py-0.5 rounded-full">STEP 02</span>
-                <span class="text-[10px] font-bold text-slate-400">My Financial Job Fit</span>
+                <span class="text-[11px] font-extrabold text-bento-indigo bg-[#5856D6]/10 px-3 py-1 rounded-full">STEP 02</span>
+                <span class="text-[11px] font-semibold text-bento-muted">My Financial Job Fit</span>
               </div>
-              <h2 class="text-base font-extrabold text-slate-900">My Financial Job Fit</h2>
+              <h2 class="text-lg font-extrabold text-bento-ink">My Financial Job Fit</h2>
 
-              <div class="space-y-3">
+              <div class="space-y-3.5">
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">희망 업권</label>
-                  <select data-field="s2_sector" class="ws-input w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-3.5 py-3 focus:outline-none focus:border-pknu focus:ring-2 focus:ring-pknu/15">
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">희망 업권</label>
+                  <select data-field="s2_sector" class="ws-input bento-input w-full text-xs font-bold px-3.5 py-3">
                     <option value="">선택하세요</option>
                     <option value="은행">은행</option>
                     <option value="증권">증권</option>
@@ -396,43 +509,45 @@
                   </select>
                 </div>
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">목표 직무</label>
-                  <textarea rows="2" data-field="s2_job" placeholder="예: 은행 개인금융 상담 / 정책금융 행정 / 증권 PB" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu"></textarea>
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">목표 직무</label>
+                  <textarea rows="2" data-field="s2_job" placeholder="예: 은행 개인금융 상담 / 정책금융 행정 / 증권 PB" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">주요 업무</label>
-                  <textarea rows="2" data-field="s2_task" placeholder="예: 정책모기지 공급실적·통계 관리 / 고객 자금 시점별 상품 비교 상담" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu"></textarea>
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">주요 업무</label>
+                  <textarea rows="2" data-field="s2_task" placeholder="예: 정책모기지 공급실적·통계 관리 / 고객 자금 시점별 상품 비교 상담" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
-                <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">지식 K (Knowledge)</label>
-                  <textarea rows="2" data-field="s2_k" placeholder="예: 금융상품 만기·중도해지 조건, 정책모기지 공급 구조" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu"></textarea>
-                </div>
-                <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">기술 S (Skill)</label>
-                  <textarea rows="2" data-field="s2_s" placeholder="예: 통계 표 해석, AI 요약 결과와 원문 대조·검증" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu"></textarea>
-                </div>
-                <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">태도 A (Attitude)</label>
-                  <textarea rows="2" data-field="s2_a" placeholder="예: 기준일과 예외 조건을 끝까지 재확인하는 꼼꼼함" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu"></textarea>
+                <div class="grid grid-cols-1 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-bento-ink mb-1.5">지식 K (Knowledge)</label>
+                    <textarea rows="2" data-field="s2_k" placeholder="예: 금융상품 만기·중도해지 조건, 정책모기지 공급 구조" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-bento-ink mb-1.5">기술 S (Skill)</label>
+                    <textarea rows="2" data-field="s2_s" placeholder="예: 통계 표 해석, AI 요약 결과와 원문 대조·검증" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-bento-ink mb-1.5">태도 A (Attitude)</label>
+                    <textarea rows="2" data-field="s2_a" placeholder="예: 기준일과 예외 조건을 끝까지 재확인하는 꼼꼼함" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
+                  </div>
                 </div>
                 <div>
                   <div class="flex items-center justify-between mb-1.5">
-                    <label class="block text-xs font-extrabold text-slate-800">내가 보여줄 증거</label>
-                    <button type="button" onclick="pullStep1Evidence()" class="text-[10px] font-bold text-accent bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200">
+                    <label class="block text-xs font-bold text-bento-ink">내가 보여줄 증거</label>
+                    <button type="button" onclick="pullStep1Evidence()" class="text-[10.5px] font-bold text-bento-blue bg-[#0071E3]/10 px-2.5 py-0.5 rounded-full">
                       01단계 근거 불러오기
                     </button>
                   </div>
-                  <textarea rows="2" data-field="s2_evidence" placeholder="01단계 근거 경험이 자동 반영되거나 직접 수정할 수 있습니다." class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu"></textarea>
+                  <textarea rows="2" data-field="s2_evidence" placeholder="01단계 근거 경험이 자동 반영됩니다." class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
                 <div>
-                  <label class="block text-xs font-extrabold text-slate-800 mb-1.5">우선 보완할 역량</label>
-                  <textarea rows="2" data-field="s2_gap" placeholder="예: 금융 통계의 기준일과 집계 범위 해석 / 상품설명서 조건 대조" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-pknu"></textarea>
+                  <label class="block text-xs font-bold text-bento-ink mb-1.5">우선 보완할 역량</label>
+                  <textarea rows="2" data-field="s2_gap" placeholder="예: 금융 통계의 기준일과 집계 범위 해석 / 상품설명서 조건 대조" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
               </div>
 
               <div class="grid grid-cols-3 gap-2 pt-2">
-                <button type="button" onclick="setWsStep(1)" class="py-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">← 이전</button>
-                <button type="button" onclick="goNextFromStep2()" class="col-span-2 py-3 rounded-xl bg-pknu text-white text-xs font-extrabold shadow-sm active:scale-[0.99] transition">
+                <button type="button" onclick="setWsStep(1)" class="py-3.5 rounded-2xl bg-bento-bg text-bento-muted text-xs font-bold">← 이전</button>
+                <button type="button" onclick="goNextFromStep2()" class="col-span-2 bento-interactive py-3.5 rounded-2xl bg-bento-blue text-white text-xs font-extrabold shadow-sm">
                   업권·직무 가지고 03단계로 →
                 </button>
               </div>
@@ -440,161 +555,162 @@
           </div>
 
           <!-- ================================================= -->
-          <!-- STEP 03: 나의 목표 금융기관 분석 (1순위·2순위 비교) -->
+          <!-- STEP 03: 나의 목표 금융기관 분석 -->
           <!-- ================================================= -->
-          <div id="ws-step-3" class="ws-step-panel hidden space-y-4">
-            <!-- 02단계에서 자동 반영된 배너 -->
-            <div class="bg-pknu-soft border border-blue-200 rounded-2xl p-3.5 space-y-1.5">
+          <div id="ws-step-3" class="ws-step-panel hidden space-y-3.5">
+            <!-- 02단계 자동 연계 Bento 배너 -->
+            <div class="bento-card-sm p-4 bg-[#5856D6]/[0.04] border-[#5856D6]/15 space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold text-pknu"><i class="fa-solid fa-link mr-1"></i>02단계에서 자동 반영됨</span>
-                <button type="button" onclick="setWsStep(2)" class="text-[10px] font-bold text-accent underline">수정</button>
+                <span class="text-[11px] font-extrabold text-bento-indigo"><i class="fa-solid fa-link mr-1"></i>02단계에서 자동 반영됨</span>
+                <button type="button" onclick="setWsStep(2)" class="text-[11px] font-bold text-bento-muted underline">수정</button>
               </div>
-              <p class="text-xs text-slate-800"><strong>선택 업권·직무:</strong> <span id="carry-s2-jobfit" class="text-slate-600">(02단계 미작성)</span></p>
-              <p class="text-xs text-slate-800"><strong>보완역량:</strong> <span id="carry-s2-gap" class="text-slate-600">(02단계 미작성)</span></p>
+              <p class="text-xs text-bento-ink"><strong>선택 업권·직무:</strong> <span id="carry-s2-jobfit" class="text-bento-muted">(02단계 미작성)</span></p>
+              <p class="text-xs text-bento-ink"><strong>보완역량:</strong> <span id="carry-s2-gap" class="text-bento-muted">(02단계 미작성)</span></p>
             </div>
 
-            <!-- 필요할 때만 펼쳐 보는 2026 공고·금융공기업 지역인재 참고 -->
-            <details class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-              <summary class="px-4 py-3 text-xs font-extrabold text-pknu cursor-pointer flex items-center justify-between select-none list-none">
-                <span><i class="fa-solid fa-landmark text-accent mr-1.5"></i>2026 실제 공고 · 금융공기업 지역인재 참고</span>
-                <span class="text-[10px] font-bold text-slate-400">펼치기 ▾</span>
+            <!-- 접이식 참고 Bento 카드: 2026 실제 공고 · 금융공기업 지역인재 요약 -->
+            <details class="bento-card-sm overflow-hidden">
+              <summary class="px-4 py-3.5 text-xs font-extrabold text-bento-ink cursor-pointer flex items-center justify-between select-none">
+                <span><i class="fa-solid fa-landmark text-bento-blue mr-1.5"></i>2026 실제 공고 · 금융공기업 지역인재 요약 보기</span>
+                <span class="text-[10.5px] font-bold text-bento-blue">펼치기 ▾</span>
               </summary>
-              <div class="px-4 pb-3.5 pt-1 border-t border-slate-100 space-y-2 text-[11px] text-slate-600 leading-relaxed">
-                <p>• <strong class="text-pknu">한국주택금융공사(HF):</strong> 비수도권 구분전형 / 이전지역(부산) 채용목표비율 <strong>30%</strong> / 정책모기지 통계 관리</p>
-                <p>• <strong class="text-pknu">기술보증기금(KIBO):</strong> 이전지역 인재 <strong>서류 가점 1점</strong> / 1차 면접(직무·조직적합성 70 + 토론 30)</p>
-                <p>• <strong class="text-pknu">IBK기업은행:</strong> 공통 실기(발표·토론·인터뷰) + 금융일반(조직적합도평가) / 최종 면접 70 + 실기 30</p>
-                <p>• <strong class="text-pknu">한국투자증권:</strong> 서류 → 직무역량평가·AI면접 → 부서장·임원·최종면접</p>
-                <p>• <strong class="text-pknu">DB손해보험:</strong> 서류 → 온라인 인적성 → 1·2차 면접 (영업관리·보상·상품/UW)</p>
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2 text-[11.5px] text-bento-muted leading-relaxed">
+                <p>• <strong class="text-bento-ink">IBK기업은행:</strong> 공통 실기(발표·토론·인터뷰) + 금융일반(조직적합도평가) / 최종 면접 70 + 실기 30</p>
+                <p>• <strong class="text-bento-ink">한국투자증권:</strong> 서류 → 직무역량평가·AI면접 → 부서장·임원·최종면접</p>
+                <p>• <strong class="text-bento-ink">DB손해보험:</strong> 서류 → 온라인 인적성 → 1·2차 면접 (영업관리·보상·상품/UW)</p>
+                <p>• <strong class="text-bento-ink">한국주택금융공사(HF):</strong> 비수도권 구분전형 / 이전지역 채용목표비율 <strong>30%</strong> / 정책모기지 통계 관리</p>
+                <p>• <strong class="text-bento-ink">기술보증기금(KIBO):</strong> 이전지역 인재 <strong>서류 가점 1점</strong> / 1차 면접(직무·조직적합성 70 + 토론 30)</p>
               </div>
             </details>
 
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-3.5">
+            <!-- 1순위 · 2순위 비교 입력 카드 -->
+            <div class="bento-card p-5 space-y-4">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold text-pknu bg-pknu-soft px-2.5 py-0.5 rounded-full">STEP 03</span>
-                <span class="text-[10px] font-bold text-slate-400">1순위·2순위 비교</span>
+                <span class="text-[11px] font-extrabold text-bento-blue bg-[#0071E3]/10 px-3 py-1 rounded-full">STEP 03</span>
+                <span class="text-[11px] font-semibold text-bento-muted">1순위·2순위 비교</span>
               </div>
               <div>
-                <h2 class="text-base font-extrabold text-slate-900">나의 목표 금융기관 분석</h2>
-                <p class="text-xs text-slate-500 mt-0.5">관심 기관 1순위·2순위를 비교 기록하고, 04단계 진단의 기준이 될 기관 한 곳을 확정하세요.</p>
+                <h2 class="text-lg font-extrabold text-bento-ink">나의 목표 금융기관 분석</h2>
+                <p class="text-xs text-bento-muted mt-0.5">관심 기관 1순위·2순위를 비교 기록하고, 04단계 진단의 기준 기관 1곳을 선택하세요.</p>
               </div>
 
-              <!-- 1순위 / 2순위 기관 전환 탭 -->
-              <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
-                <button type="button" id="org-tab-1" onclick="setOrgTab(1)" class="py-2 rounded-lg text-xs font-extrabold bg-white text-pknu shadow-sm transition">
+              <!-- 1순위 / 2순위 전환 세그먼트 -->
+              <div class="grid grid-cols-2 gap-1.5 bg-bento-bg p-1 rounded-2xl">
+                <button type="button" id="org-tab-1" onclick="setOrgTab(1)" class="py-2 rounded-xl text-xs font-extrabold bg-white text-bento-ink shadow-sm transition">
                   1순위 기관
                 </button>
-                <button type="button" id="org-tab-2" onclick="setOrgTab(2)" class="py-2 rounded-lg text-xs font-bold text-slate-500 transition">
+                <button type="button" id="org-tab-2" onclick="setOrgTab(2)" class="py-2 rounded-xl text-xs font-bold text-bento-muted transition">
                   2순위 기관
                 </button>
               </div>
 
-              <!-- 1순위 기관 입력 폼 -->
+              <!-- 1순위 폼 -->
               <div id="org-form-1" class="space-y-3">
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">1순위 기관명</label>
-                    <input type="text" data-field="s3_o1_name" placeholder="예: 한국주택금융공사(HF)" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">1순위 기관명</label>
+                    <input type="text" data-field="s3_o1_name" placeholder="예: 한국주택금융공사(HF)" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                   </div>
                   <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">지원 직무</label>
-                    <input type="text" data-field="s3_o1_role" placeholder="예: 행정(비수도권)" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">지원 직무</label>
+                    <input type="text" data-field="s3_o1_role" placeholder="예: 행정(비수도권)" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">지원 자격</label>
-                  <input type="text" data-field="s3_o1_qual" placeholder="예: 대졸수준, 비수도권 대학 졸업(예정)자" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">지원 자격</label>
+                  <input type="text" data-field="s3_o1_qual" placeholder="예: 대졸수준, 비수도권 대학 졸업(예정)자" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">채용 전형 (필기·실기·면접 등)</label>
-                  <input type="text" data-field="s3_o1_proc" placeholder="예: 서류 → 필기(NCS·전공) → 1차 면접 → 2차 면접" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">전형 절차</label>
+                  <input type="text" data-field="s3_o1_proc" placeholder="예: 서류 → 필기(NCS·전공) → 1차 면접 → 2차 면접" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">요구 역량</label>
-                  <textarea rows="2" data-field="s3_o1_req" placeholder="예: 통계자료 분석 능력, 정책모기지 이해, 실행 가능성 검증 태도" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu"></textarea>
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">요구 역량</label>
+                  <textarea rows="2" data-field="s3_o1_req" placeholder="예: 통계자료 분석 능력, 정책모기지 이해, 실행 가능성 검증 태도" class="ws-input bento-input w-full text-xs px-3 py-2"></textarea>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">우대 사항 (지역인재·자격증 등)</label>
-                  <input type="text" data-field="s3_o1_pref" placeholder="예: 이전지역 인재 채용목표비율 30%" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">우대 사항</label>
+                  <input type="text" data-field="s3_o1_pref" placeholder="예: 이전지역 인재 채용목표비율 30%" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">나의 경쟁력</label>
-                  <textarea rows="2" data-field="s3_o1_comp" placeholder="예: 설문 40건 분류표 작성 경험 + 이전지역·비수도권 지역인재 요건 충족" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu"></textarea>
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">나의 경쟁력</label>
+                  <textarea rows="2" data-field="s3_o1_comp" placeholder="예: 설문 40건 분류표 작성 경험 + 지역인재 요건 충족" class="ws-input bento-input w-full text-xs px-3 py-2"></textarea>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                   <div class="col-span-2">
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">공고 링크</label>
-                    <input type="url" data-field="s3_o1_url" placeholder="https://..." class="ws-input w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu focus:bg-white">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">공고 링크</label>
+                    <input type="url" data-field="s3_o1_url" placeholder="https://..." class="ws-input bento-input w-full text-xs px-3 py-2">
                   </div>
                   <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">게시일</label>
-                    <input type="text" data-field="s3_o1_date" placeholder="2026.07.31" class="ws-input w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-pknu focus:bg-white">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">게시일</label>
+                    <input type="text" data-field="s3_o1_date" placeholder="2026.07.31" class="ws-input bento-input w-full text-xs px-2.5 py-2">
                   </div>
                 </div>
               </div>
 
-              <!-- 2순위 기관 입력 폼 -->
+              <!-- 2순위 폼 -->
               <div id="org-form-2" class="hidden space-y-3">
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">2순위 기관명</label>
-                    <input type="text" data-field="s3_o2_name" placeholder="예: IBK기업은행" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">2순위 기관명</label>
+                    <input type="text" data-field="s3_o2_name" placeholder="예: IBK기업은행" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                   </div>
                   <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">지원 직무</label>
-                    <input type="text" data-field="s3_o2_role" placeholder="예: 금융일반" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">지원 직무</label>
+                    <input type="text" data-field="s3_o2_role" placeholder="예: 금융일반" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">지원 자격</label>
-                  <input type="text" data-field="s3_o2_qual" placeholder="예: 학력·전공·연령 제한 없음" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">지원 자격</label>
+                  <input type="text" data-field="s3_o2_qual" placeholder="예: 학력·전공·연령 제한 없음" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">채용 전형 (필기·실기·면접 등)</label>
-                  <input type="text" data-field="s3_o2_proc" placeholder="예: 서류 → 필기 → 실기(발표·토론·인터뷰·조직적합도) → 면접" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">전형 절차</label>
+                  <input type="text" data-field="s3_o2_proc" placeholder="예: 서류 → 필기 → 실기(발표·토론·인터뷰·조직적합도) → 면접" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">요구 역량</label>
-                  <textarea rows="2" data-field="s3_o2_req" placeholder="예: 실무역량, 의사전달력, 논리력, 협동심, 윤리의식" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu"></textarea>
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">요구 역량</label>
+                  <textarea rows="2" data-field="s3_o2_req" placeholder="예: 실무역량, 의사전달력, 논리력, 협동심, 윤리의식" class="ws-input bento-input w-full text-xs px-3 py-2"></textarea>
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">우대 사항</label>
-                  <input type="text" data-field="s3_o2_pref" placeholder="예: 청년인턴 우수 수료자, 관련 자격증 등" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu">
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">우대 사항</label>
+                  <input type="text" data-field="s3_o2_pref" placeholder="예: 청년인턴 우수 수료자, 관련 자격증 등" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                 </div>
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">나의 경쟁력</label>
-                  <textarea rows="2" data-field="s3_o2_comp" placeholder="예: 팀토론 조율 경험 및 안내문 오류 수정 사례 보유" class="ws-input w-full text-xs bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu"></textarea>
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">나의 경쟁력</label>
+                  <textarea rows="2" data-field="s3_o2_comp" placeholder="예: 팀토론 조율 경험 및 안내문 오류 수정 사례 보유" class="ws-input bento-input w-full text-xs px-3 py-2"></textarea>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                   <div class="col-span-2">
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">공고 링크</label>
-                    <input type="url" data-field="s3_o2_url" placeholder="https://..." class="ws-input w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu focus:bg-white">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">공고 링크</label>
+                    <input type="url" data-field="s3_o2_url" placeholder="https://..." class="ws-input bento-input w-full text-xs px-3 py-2">
                   </div>
                   <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">게시일</label>
-                    <input type="text" data-field="s3_o2_date" placeholder="2026.08.28" class="ws-input w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-pknu focus:bg-white">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">게시일</label>
+                    <input type="text" data-field="s3_o2_date" placeholder="2026.08.28" class="ws-input bento-input w-full text-xs px-2.5 py-2">
                   </div>
                 </div>
               </div>
 
               <!-- 04단계 기준 기관 선택 -->
-              <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2">
-                <p class="text-xs font-extrabold text-amber-900">
-                  <i class="fa-solid fa-bullseye mr-1 text-amber-600"></i>
-                  04단계(Skill Gap) 기준으로 삼을 기관 선택
+              <div class="bg-bento-bg rounded-2xl p-3.5 space-y-2.5">
+                <p class="text-xs font-extrabold text-bento-ink">
+                  <i class="fa-solid fa-bullseye text-bento-blue mr-1.5"></i>
+                  04단계 진단 기준으로 삼을 기관 선택
                 </p>
                 <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="pick-org-1" onclick="selectPrimaryOrg(1)" class="py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 border-pknu bg-pknu text-white transition truncate">
+                  <button type="button" id="pick-org-1" onclick="selectPrimaryOrg(1)" class="py-2.5 px-2 rounded-xl text-xs font-extrabold bg-bento-blue text-white shadow-sm transition truncate">
                     1순위 기관 기준
                   </button>
-                  <button type="button" id="pick-org-2" onclick="selectPrimaryOrg(2)" class="py-2.5 px-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-600 transition truncate">
+                  <button type="button" id="pick-org-2" onclick="selectPrimaryOrg(2)" class="py-2.5 px-2 rounded-xl text-xs font-bold bg-white text-bento-muted border border-black/5 transition truncate">
                     2순위 기관 기준
                   </button>
                 </div>
               </div>
 
               <div class="grid grid-cols-3 gap-2 pt-1">
-                <button type="button" onclick="setWsStep(2)" class="py-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">← 이전</button>
-                <button type="button" onclick="goNextFromStep3()" class="col-span-2 py-3 rounded-xl bg-pknu text-white text-xs font-extrabold shadow-sm active:scale-[0.99] transition">
+                <button type="button" onclick="setWsStep(2)" class="py-3.5 rounded-2xl bg-bento-bg text-bento-muted text-xs font-bold">← 이전</button>
+                <button type="button" onclick="goNextFromStep3()" class="col-span-2 bento-interactive py-3.5 rounded-2xl bg-bento-blue text-white text-xs font-extrabold shadow-sm">
                   기준 기관으로 04단계 진단 →
                 </button>
               </div>
@@ -602,83 +718,85 @@
           </div>
 
           <!-- ================================================= -->
-          <!-- STEP 04: My Financial Skill Gap (실시간 레이더 차트) -->
+          <!-- STEP 04: My Financial Skill Gap (Canvas 레이더 차트) -->
           <!-- ================================================= -->
-          <div id="ws-step-4" class="ws-step-panel hidden space-y-4">
-            <!-- 03단계 기준 기관 자동 반영 배너 -->
-            <div class="bg-pknu-soft border border-blue-200 rounded-2xl p-3.5 space-y-1">
+          <div id="ws-step-4" class="ws-step-panel hidden space-y-3.5">
+            <!-- 03단계 기준 기관 자동 연계 배너 -->
+            <div class="bento-card-sm p-4 bg-[#0071E3]/[0.04] border-[#0071E3]/15 space-y-1">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold text-pknu"><i class="fa-solid fa-link mr-1"></i>03단계 진단 기준 기관</span>
-                <button type="button" onclick="setWsStep(3)" class="text-[10px] font-bold text-accent underline">변경</button>
+                <span class="text-[11px] font-extrabold text-bento-blue"><i class="fa-solid fa-link mr-1"></i>03단계 진단 기준 기관</span>
+                <button type="button" onclick="setWsStep(3)" class="text-[11px] font-bold text-bento-muted underline">변경</button>
               </div>
-              <p class="text-xs font-extrabold text-slate-900" id="carry-s3-org">(03단계에서 기관·직무를 입력하세요)</p>
-              <p class="text-[11px] text-slate-600" id="carry-s3-proc"></p>
+              <p class="text-xs font-extrabold text-bento-ink" id="carry-s3-org">(03단계에서 기관·직무를 입력하세요)</p>
+              <p class="text-[11px] text-bento-muted" id="carry-s3-proc"></p>
             </div>
 
-            <!-- 실시간 레이더 차트 카드 -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[11px] font-extrabold text-pknu bg-pknu-soft px-2.5 py-0.5 rounded-full">STEP 04</span>
+            <!-- 실시간 6축 Canvas 레이더 차트 Bento 카드 -->
+            <div class="bento-card p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-bento-blue bg-[#0071E3]/10 px-3 py-1 rounded-full">STEP 04</span>
                 <div class="flex items-center gap-3 text-[11px] font-bold">
-                  <span class="flex items-center gap-1 text-gapred">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gapred inline-block"></span>현재 역량
+                  <span class="flex items-center gap-1.5 text-bento-cur">
+                    <span class="w-2.5 h-2.5 rounded-full bg-bento-cur inline-block"></span>현재 역량
                   </span>
-                  <span class="flex items-center gap-1 text-gapgold">
-                    <span class="w-2.5 h-2.5 rounded-full bg-gapgold inline-block"></span>목표 역량
+                  <span class="flex items-center gap-1.5 text-bento-tgt">
+                    <span class="w-2.5 h-2.5 rounded-full bg-bento-tgt inline-block"></span>목표 역량 (공고 기준)
                   </span>
                 </div>
               </div>
-              <h2 class="text-base font-extrabold text-slate-900">My Financial Skill Gap</h2>
-              <p class="text-[11px] text-slate-500 mt-0.5 mb-2">아래 슬라이더를 움직이면 그래프와 우선 보완 후보가 즉시 갱신됩니다.</p>
+              <div>
+                <h2 class="text-lg font-extrabold text-bento-ink">My Financial Skill Gap</h2>
+                <p class="text-[11.5px] text-bento-muted mt-0.5">슬라이더를 움직이면 차트와 우선 보완 후보가 즉시 갱신됩니다.</p>
+              </div>
 
-              <!-- 실시간 SVG 레이더 차트 -->
+              <!-- HTML5 Canvas 레이더 차트 -->
               <div class="w-full flex justify-center items-center py-1">
-                <svg id="skill-radar-svg" viewBox="0 0 340 280" class="w-full max-w-[330px] h-auto select-none"></svg>
+                <canvas id="skill-radar-canvas" class="w-full max-w-[340px] h-[270px] block select-none"></canvas>
               </div>
 
-              <!-- 요약 수치 스트립 -->
-              <div class="grid grid-cols-3 gap-2 mt-2 text-center">
-                <div class="bg-red-50/70 border border-red-100 rounded-xl py-2 px-1">
-                  <p class="text-[10px] font-bold text-red-700">현재 평균</p>
-                  <p id="stat-cur-avg" class="text-sm font-black text-gapred">0.0</p>
+              <!-- 3열 요약 위젯 -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-rose-50/80 rounded-2xl py-2.5 px-1">
+                  <p class="text-[10px] font-bold text-rose-700">현재 평균</p>
+                  <p id="stat-cur-avg" class="text-sm font-extrabold text-bento-cur mt-0.5">0.0</p>
                 </div>
-                <div class="bg-amber-50/80 border border-amber-100 rounded-xl py-2 px-1">
+                <div class="bg-amber-50/80 rounded-2xl py-2.5 px-1">
                   <p class="text-[10px] font-bold text-amber-700">목표 평균</p>
-                  <p id="stat-tgt-avg" class="text-sm font-black text-gapgold">0.0</p>
+                  <p id="stat-tgt-avg" class="text-sm font-extrabold text-bento-tgt mt-0.5">0.0</p>
                 </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-xl py-2 px-1">
-                  <p class="text-[10px] font-bold text-slate-600">최대 격차</p>
-                  <p id="stat-max-gap" class="text-sm font-black text-pknu">0점</p>
+                <div class="bg-bento-bg rounded-2xl py-2.5 px-1">
+                  <p class="text-[10px] font-bold text-bento-muted">최대 격차</p>
+                  <p id="stat-max-gap" class="text-sm font-extrabold text-bento-ink mt-0.5">0점</p>
                 </div>
               </div>
             </div>
 
-            <!-- 6개 역량 슬라이더 + 수준 기준 + 근거 1줄 + 해당없음 토글 -->
+            <!-- 6개 역량 슬라이더 Bento 카드 목록 -->
             <div id="skill-sliders-container" class="space-y-3"></div>
 
-            <!-- 격차 기반 우선 보완 후보 & 최종 선택 → 로드맵에 반영 -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-pknu/25 space-y-3">
+            <!-- 격차 기반 우선 보완 후보 & 로드맵 반영 위젯 -->
+            <div class="bento-card p-5 space-y-3.5 border-[#0071E3]/20">
               <div>
-                <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-                  <i class="fa-solid fa-ranking-star text-gapgold"></i>
+                <h3 class="text-sm font-extrabold text-bento-ink flex items-center gap-1.5">
+                  <i class="fa-solid fa-ranking-star text-bento-tgt"></i>
                   <span>우선 보완 후보 (격차 큰 순)</span>
                 </h3>
-                <p class="text-[11px] text-slate-500 mt-0.5">
-                  후보를 참고해 <strong>내가 먼저 보완할 역량</strong>을 직접 선택하세요. (면접 임박 등 개인 일정 반영)
+                <p class="text-[11px] text-bento-muted mt-0.5">
+                  후보를 참고해 <strong>먼저 보완할 역량</strong>을 직접 선택하세요. (면접 임박 등 개인 일정 반영)
                 </p>
               </div>
 
-              <!-- 실시간 갱신되는 우선 보완 후보 버튼 목록 -->
+              <!-- 실시간 갱신 후보 목록 -->
               <div id="gap-candidates-list" class="space-y-2"></div>
 
               <div>
-                <label class="block text-xs font-extrabold text-slate-800 mb-1.5">선택한 역량의 우선 보완 행동 (한 줄)</label>
-                <textarea rows="2" data-field="s4_priority_action" placeholder="예: HF 공개 통계표 1건을 골라 기준일·단위 해설을 작성하고 짝에게 검토받기" class="ws-input w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu focus:bg-white"></textarea>
+                <label class="block text-xs font-bold text-bento-ink mb-1.5">선택한 역량의 우선 보완 행동 (한 줄)</label>
+                <textarea rows="2" data-field="s4_priority_action" placeholder="예: 목표 기관 공개 통계표 1건을 골라 기준일·단위 해설을 작성하고 피드백 받기" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
               </div>
 
               <div class="grid grid-cols-3 gap-2 pt-1">
-                <button type="button" onclick="setWsStep(3)" class="py-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">← 이전</button>
-                <button type="button" onclick="applyGapToRoadmap()" class="col-span-2 py-3.5 rounded-xl bg-pknu text-white text-xs font-extrabold shadow-md active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                <button type="button" onclick="setWsStep(3)" class="py-3.5 rounded-2xl bg-bento-bg text-bento-muted text-xs font-bold">← 이전</button>
+                <button type="button" onclick="applyGapToRoadmap()" class="col-span-2 bento-interactive py-3.5 rounded-2xl bg-bento-blue text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
                   <i class="fa-solid fa-paper-plane"></i>
                   <span>로드맵에 반영 (05단계로)</span>
                 </button>
@@ -689,94 +807,85 @@
           <!-- ================================================= -->
           <!-- STEP 05: My 2027 Financial Career Roadmap -->
           <!-- ================================================= -->
-          <div id="ws-step-5" class="ws-step-panel hidden space-y-4">
-            <!-- 01~04단계 자동 연계 요약 카드 -->
-            <div class="bg-pknu text-white rounded-2xl p-4 shadow-sm space-y-2">
+          <div id="ws-step-5" class="ws-step-panel hidden space-y-3.5">
+            <!-- 01~04단계 자동 연계 요약 Bento 카드 -->
+            <div class="bento-card p-5 bg-bento-ink text-white border-0 space-y-2.5">
               <div class="flex items-center justify-between">
-                <span class="text-[10px] font-extrabold bg-white/15 text-sky-200 px-2.5 py-0.5 rounded-full">
+                <span class="text-[10.5px] font-extrabold bg-white/15 text-sky-300 px-3 py-0.5 rounded-full">
                   01–04단계 자동 반영 요약
                 </span>
-                <button type="button" onclick="setWsStep(4)" class="text-[10px] font-bold text-sky-200 underline">진단 수정</button>
+                <button type="button" onclick="setWsStep(4)" class="text-[11px] font-bold text-slate-300 underline">진단 수정</button>
               </div>
-              <div class="text-xs space-y-1 leading-relaxed">
-                <p><span class="text-sky-200 font-bold">목표 기관·직무:</span> <span id="carry-s5-org">(미설정)</span></p>
-                <p><span class="text-sky-200 font-bold">우선 보완역량:</span> <span id="carry-s5-priority" class="font-extrabold text-amber-300">(04단계에서 반영 필요)</span></p>
-                <p><span class="text-sky-200 font-bold">보완 행동:</span> <span id="carry-s5-action">(미작성)</span></p>
-              </div>
-            </div>
-
-            <!-- 1·3·6개월 로드맵 작성 -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-4">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold text-pknu bg-pknu-soft px-2.5 py-0.5 rounded-full">STEP 05</span>
-                <span class="text-[10px] font-bold text-slate-400">My 2027 Career Roadmap</span>
-              </div>
-              <h2 class="text-base font-extrabold text-slate-900">My 2027 Financial Career Roadmap</h2>
-
-              <!-- 1개월 -->
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex items-center gap-2">
-                  <span class="bg-pknu text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md">1개월</span>
-                  <span class="text-xs font-extrabold text-slate-900">방향 설정 & 우선 격차 착수</span>
-                </div>
-                <input type="text" data-field="s5_m1_goal" placeholder="학습 목표 (예: 목표 기관 공고 분석 및 우선 보완역량 기초 확립)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
-                <input type="text" data-field="s5_m1_act" placeholder="실천 행동 (예: 최근 공고 2건 직무설명자료 대조 및 요약)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
-                <input type="text" data-field="s5_m1_out" placeholder="증명할 결과물 (예: 목표 기관·직무 비교표 1쪽)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
-              </div>
-
-              <!-- 3개월 -->
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex items-center gap-2">
-                  <span class="bg-accent text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md">3개월</span>
-                  <span class="text-xs font-extrabold text-slate-900">직무 역량 개발 & 증거 축적</span>
-                </div>
-                <input type="text" data-field="s5_m3_goal" placeholder="학습 목표 (예: AI 활용·검증 및 직무 기반 프로젝트 완성)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
-                <input type="text" data-field="s5_m3_act" placeholder="실천 행동 (예: 가상 고객 상담 시나리오 작성 및 원문 대조)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
-                <input type="text" data-field="s5_m3_out" placeholder="증명할 결과물 (예: 상품 비교·오류 수정 기록 포트폴리오)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
-              </div>
-
-              <!-- 6개월 -->
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex items-center gap-2">
-                  <span class="bg-slate-800 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md">6개월</span>
-                  <span class="text-xs font-extrabold text-slate-900">실전 지원 & 면접·실기 완성</span>
-                </div>
-                <input type="text" data-field="s5_m6_goal" placeholder="학습 목표 (예: 기관별 맞춤 지원서 완성 및 실전 면접 대응)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
-                <input type="text" data-field="s5_m6_act" placeholder="실천 행동 (예: 1분 직무발표·팀토론 스터디 주 2회 진행)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
-                <input type="text" data-field="s5_m6_out" placeholder="증명할 결과물 (예: 기관별 자소서 최종본 & 꼬리질문 답변집)" class="ws-input w-full text-xs bg-white border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-pknu">
+              <div class="text-xs space-y-1.5 leading-relaxed">
+                <p><span class="text-slate-400 font-semibold">목표 기관·직무:</span> <span id="carry-s5-org" class="font-bold text-white">(미설정)</span></p>
+                <p><span class="text-slate-400 font-semibold">우선 보완역량:</span> <span id="carry-s5-priority" class="font-extrabold text-amber-300">(04단계에서 반영 필요)</span></p>
+                <p><span class="text-slate-400 font-semibold">보완 행동:</span> <span id="carry-s5-action" class="text-slate-200">(미작성)</span></p>
               </div>
             </div>
 
-            <!-- 7일 실천 약속 -->
-            <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-gapred/40 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-extrabold text-gapred bg-red-50 px-2.5 py-0.5 rounded-full">FINAL ACTION</span>
-                <span class="text-[10px] font-bold text-slate-400">7일 안에 할 첫 약속</span>
+            <!-- 1개월 Bento 카드 -->
+            <div class="bento-card-sm p-4.5 p-5 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="bg-bento-blue text-white text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full">1개월</span>
+                <span class="text-xs font-extrabold text-bento-ink">방향 설정 & 우선 격차 착수</span>
               </div>
-              <h3 class="text-sm font-extrabold text-slate-900">7일 실행 약속 확정</h3>
+              <input type="text" data-field="s5_m1_goal" placeholder="학습 목표 (예: 목표 기관 공고 분석 및 우선 보완역량 기초 확립)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+              <input type="text" data-field="s5_m1_act" placeholder="실천 행동 (예: 최근 공고 2건 직무설명자료 대조 및 요약)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+              <input type="text" data-field="s5_m1_out" placeholder="역량을 증명할 결과물 (예: 목표 기관·직무 비교표 1쪽)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+            </div>
+
+            <!-- 3개월 Bento 카드 -->
+            <div class="bento-card-sm p-5 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="bg-bento-indigo text-white text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full">3개월</span>
+                <span class="text-xs font-extrabold text-bento-ink">직무 역량 개발 & 증거 축적</span>
+              </div>
+              <input type="text" data-field="s5_m3_goal" placeholder="학습 목표 (예: AI 활용·검증 및 직무 기반 프로젝트 완성)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+              <input type="text" data-field="s5_m3_act" placeholder="실천 행동 (예: 가상 고객 상담 시나리오 작성 및 원문 대조)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+              <input type="text" data-field="s5_m3_out" placeholder="역량을 증명할 결과물 (예: 상품 비교·오류 수정 기록 포트폴리오)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+            </div>
+
+            <!-- 6개월 Bento 카드 -->
+            <div class="bento-card-sm p-5 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="bg-bento-ink text-white text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full">6개월</span>
+                <span class="text-xs font-extrabold text-bento-ink">실전 지원 & 면접·실기 완성</span>
+              </div>
+              <input type="text" data-field="s5_m6_goal" placeholder="학습 목표 (예: 기관별 맞춤 지원서 완성 및 실전 면접 대응)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+              <input type="text" data-field="s5_m6_act" placeholder="실천 행동 (예: 1분 직무발표·팀토론 스터디 주 2회 진행)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+              <input type="text" data-field="s5_m6_out" placeholder="역량을 증명할 결과물 (예: 기관별 자소서 최종본 & 꼬리질문 답변집)" class="ws-input bento-input w-full text-xs px-3.5 py-2.5">
+            </div>
+
+            <!-- 7일 실행 약속 Bento 카드 -->
+            <div class="bento-card p-5 space-y-3 border-bento-emerald/35">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">7일 실행 약속</span>
+                <span class="text-[11px] font-semibold text-bento-muted">첫 행동 확정</span>
+              </div>
+              <h3 class="text-base font-extrabold text-bento-ink">7일 안에 할 첫 행동</h3>
               <div class="space-y-2.5">
                 <div>
-                  <label class="block text-[11px] font-extrabold text-slate-700 mb-1">7일 안에 할 첫 행동 (결과물 포함)</label>
-                  <textarea rows="2" data-field="s5_d7_act" placeholder="예: 한국주택금융공사 직무설명자료 읽고 공개 통계표 1건 해설 메모 작성" class="ws-input w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu focus:bg-white"></textarea>
+                  <label class="block text-[11px] font-bold text-bento-ink mb-1">첫 행동 및 결과물</label>
+                  <textarea rows="2" data-field="s5_d7_act" placeholder="예: 목표 기관 직무설명자료 읽고 공개 통계표 1건 해설 메모 작성" class="ws-input bento-input w-full text-xs px-3.5 py-2.5"></textarea>
                 </div>
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-2.5">
                   <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">마감일</label>
-                    <input type="date" data-field="s5_d7_date" class="ws-input w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu focus:bg-white">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">마감일</label>
+                    <input type="date" data-field="s5_d7_date" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                   </div>
                   <div>
-                    <label class="block text-[11px] font-extrabold text-slate-700 mb-1">확인해 줄 사람</label>
-                    <input type="text" data-field="s5_d7_checker" placeholder="예: 짝 ○○○ / 취업센터" class="ws-input w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:border-pknu focus:bg-white">
+                    <label class="block text-[11px] font-bold text-bento-ink mb-1">확인해 줄 사람</label>
+                    <input type="text" data-field="s5_d7_checker" placeholder="예: 스터디원 / 멘토" class="ws-input bento-input w-full text-xs px-3 py-2.5">
                   </div>
                 </div>
               </div>
 
               <div class="grid grid-cols-2 gap-2 pt-2">
-                <button type="button" onclick="openReportModal()" class="py-3.5 rounded-xl bg-pknu text-white text-xs font-extrabold shadow-md active:scale-95 transition flex items-center justify-center gap-1.5">
+                <button type="button" onclick="openReportModal()" class="bento-interactive py-3.5 rounded-2xl bg-bento-blue text-white text-xs font-extrabold shadow-sm flex items-center justify-center gap-1.5">
                   <i class="fa-solid fa-clipboard-check"></i>
                   <span>최종 리포트 보기</span>
                 </button>
-                <button type="button" onclick="openResetModal()" class="py-3.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold active:scale-95 transition flex items-center justify-center gap-1.5">
+                <button type="button" onclick="openResetModal()" class="bento-interactive py-3.5 rounded-2xl bg-bento-bg text-bento-muted text-xs font-bold flex items-center justify-center gap-1.5">
                   <i class="fa-solid fa-rotate-left"></i>
                   <span>전체 초기화</span>
                 </button>
@@ -787,37 +896,44 @@
         </section>
 
       </main>
+
+      <!-- 하단 푸터 -->
+      <footer class="no-print text-center py-6 px-4 text-[11px] text-bento-muted">
+        © 2026 My Communication. All Rights Reserved.
+      </footer>
     </div>
 
-    <!-- 결과 리포트 모달 -->
-    <div id="report-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+    <!-- ===================================================== -->
+    <!-- 4. 개인 리포트 모달 ('내 리포트') -->
+    <!-- ===================================================== -->
+    <div id="report-modal" class="no-print hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-[480px] rounded-t-[28px] sm:rounded-[28px] max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-          <h3 class="text-sm font-extrabold text-pknu">나의 2027 금융권 취업전략 리포트</h3>
-          <button type="button" onclick="closeReportModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center">
+          <h3 class="text-sm font-extrabold text-bento-ink">나의 2027 금융권 취업전략 리포트</h3>
+          <button type="button" onclick="closeReportModal()" class="w-8 h-8 rounded-full bg-bento-bg text-bento-muted flex items-center justify-center">
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
-        <div id="report-preview-body" class="p-5 overflow-y-auto text-xs space-y-3 text-slate-700 leading-relaxed"></div>
-        <div class="p-4 border-t border-slate-100 space-y-2 bg-slate-50">
+        <div id="report-preview-body" class="p-5 overflow-y-auto text-xs space-y-3 text-bento-ink leading-relaxed bg-bento-bg/50"></div>
+        <div class="p-4 border-t border-slate-100 space-y-2 bg-white">
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="shareReport()" class="flex items-center justify-center gap-1.5 bg-[#FEE500] text-slate-900 text-xs font-extrabold py-3 rounded-xl shadow-sm active:scale-95 transition">
+            <button type="button" onclick="shareReport()" class="bento-interactive flex items-center justify-center gap-1.5 bg-[#FEE500] text-bento-ink text-xs font-extrabold py-3 rounded-2xl shadow-sm">
               <i class="fa-solid fa-share-nodes"></i>
               <span>카톡·앱 공유</span>
             </button>
-            <button type="button" onclick="emailReport()" class="flex items-center justify-center gap-1.5 bg-accent text-white text-xs font-extrabold py-3 rounded-xl shadow-sm active:scale-95 transition">
+            <button type="button" onclick="emailReport()" class="bento-interactive flex items-center justify-center gap-1.5 bg-bento-blue text-white text-xs font-extrabold py-3 rounded-2xl shadow-sm">
               <i class="fa-regular fa-envelope"></i>
               <span>내 메일로 보내기</span>
             </button>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="copyReportText()" class="flex items-center justify-center gap-1.5 bg-pknu text-white text-xs font-bold py-2.5 rounded-xl active:scale-95 transition">
+            <button type="button" onclick="copyReportText()" class="bento-interactive flex items-center justify-center gap-1.5 bg-bento-ink text-white text-xs font-bold py-2.5 rounded-2xl">
               <i class="fa-regular fa-copy"></i>
               <span>텍스트 복사</span>
             </button>
-            <button type="button" onclick="printReport()" class="flex items-center justify-center gap-1.5 bg-white text-pknu border border-pknu/20 text-xs font-bold py-2.5 rounded-xl active:scale-95 transition">
+            <button type="button" onclick="printReport()" class="bento-interactive flex items-center justify-center gap-1.5 bg-bento-bg text-bento-ink text-xs font-bold py-2.5 rounded-2xl border border-black/5">
               <i class="fa-solid fa-print"></i>
-              <span>인쇄 / PDF</span>
+              <span>인쇄 / PDF 저장</span>
             </button>
           </div>
         </div>
@@ -825,31 +941,41 @@
     </div>
 
     <!-- 초기화 확인 커스텀 모달 -->
-    <div id="reset-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-5">
-      <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-2xl text-center">
-        <div class="w-11 h-11 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3 text-lg">
+    <div id="reset-modal" class="no-print hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-center justify-center p-5">
+      <div class="bento-card w-full max-w-xs p-6 text-center space-y-4">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-bento-cur flex items-center justify-center mx-auto text-lg">
           <i class="fa-solid fa-triangle-exclamation"></i>
         </div>
-        <h3 class="text-sm font-extrabold text-slate-900 mb-1">워크시트를 초기화할까요?</h3>
-        <p class="text-xs text-slate-500 mb-5">01~05단계 입력 내용과 역량 점수가 모두 초기화됩니다.</p>
+        <div class="space-y-1">
+          <h3 class="text-sm font-extrabold text-bento-ink">워크시트를 초기화할까요?</h3>
+          <p class="text-xs text-bento-muted">01~05단계 입력 내용과 역량 점수가 모두 초기화됩니다.</p>
+        </div>
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="closeResetModal()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">취소</button>
-          <button type="button" onclick="confirmResetWorksheet()" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">초기화</button>
+          <button type="button" onclick="closeResetModal()" class="py-2.5 rounded-2xl bg-bento-bg text-bento-muted text-xs font-bold">취소</button>
+          <button type="button" onclick="confirmResetWorksheet()" class="py-2.5 rounded-2xl bg-bento-cur text-white text-xs font-bold">초기화</button>
         </div>
       </div>
     </div>
 
     <!-- 토스트 알림 -->
-    <div id="toast" class="no-print pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 transition-opacity duration-200 whitespace-nowrap">
+    <div id="toast" class="no-print pointer-events-none fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-bento-ink text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 transition-opacity duration-200 whitespace-nowrap">
       알림 메시지
     </div>
 
     <!-- 인쇄 전용 영역 -->
-    <div id="print-report-area" class="hidden p-6 text-slate-900"></div>
+    <div id="print-report-area" class="hidden p-6 text-bento-ink"></div>
 
   </div>
 
   <script>
+    // =========================================================================
+    // [강사 설정] 4자리 입장 코드
+    // GitHub에서 아래 '5059' 숫자만 변경 후 저장하면 즉시 새로운 코드가 적용됩니다.
+    // =========================================================================
+    const ACCESS_CODE = '5059';
+    const ACCESS_SESSION_KEY = 'fin_career_2027_unlocked';
+    const STORAGE_KEY = 'fin_career_2027_bento_v1';
+
     // =========================================================================
     // 1. 퀴즈 및 6대 역량 진단 기준 데이터
     // =========================================================================
@@ -1057,13 +1183,10 @@
     ];
 
     // =========================================================================
-    // 2. 상태 관리 및 로컬 스토리지 저장/복구
+    // 2. 상태 관리 및 localStorage 저장/복구
     // =========================================================================
-    const STORAGE_KEY = 'fin_career_2027_workshop_v3';
-
     let currentTab = 'quiz';
     let currentWsStep = 1;
-    let currentOrgTab = 1;
     let currentQuizMode = 'ox';
     let quizAnswers = { ox: {}, match: {} };
     let toastTimer = null;
@@ -1079,61 +1202,19 @@
         };
       });
       return {
-        name: '',
-        dept: '',
-        grade: '',
-        // Step 01
-        s1_major: '',
-        s1_exp: '',
-        s1_action: '',
-        s1_evidence: '',
-        s1_strength: '',
-        // Step 02
-        s2_sector: '',
-        s2_job: '',
-        s2_task: '',
-        s2_k: '',
-        s2_s: '',
-        s2_a: '',
-        s2_evidence: '',
-        s2_gap: '',
-        // Step 03
-        s3_o1_name: '',
-        s3_o1_role: '',
-        s3_o1_qual: '',
-        s3_o1_proc: '',
-        s3_o1_req: '',
-        s3_o1_pref: '',
-        s3_o1_comp: '',
-        s3_o1_url: '',
-        s3_o1_date: '',
-        s3_o2_name: '',
-        s3_o2_role: '',
-        s3_o2_qual: '',
-        s3_o2_proc: '',
-        s3_o2_req: '',
-        s3_o2_pref: '',
-        s3_o2_comp: '',
-        s3_o2_url: '',
-        s3_o2_date: '',
+        name: '', dept: '', grade: '',
+        s1_major: '', s1_exp: '', s1_action: '', s1_evidence: '', s1_strength: '',
+        s2_sector: '', s2_job: '', s2_task: '', s2_k: '', s2_s: '', s2_a: '', s2_evidence: '', s2_gap: '',
+        s3_o1_name: '', s3_o1_role: '', s3_o1_qual: '', s3_o1_proc: '', s3_o1_req: '', s3_o1_pref: '', s3_o1_comp: '', s3_o1_url: '', s3_o1_date: '',
+        s3_o2_name: '', s3_o2_role: '', s3_o2_qual: '', s3_o2_proc: '', s3_o2_req: '', s3_o2_pref: '', s3_o2_comp: '', s3_o2_url: '', s3_o2_date: '',
         s3_primary_org: 1,
-        // Step 04
         skills: skills,
         s4_priority_skill: '',
         s4_priority_action: '',
-        // Step 05
-        s5_m1_goal: '',
-        s5_m1_act: '',
-        s5_m1_out: '',
-        s5_m3_goal: '',
-        s5_m3_act: '',
-        s5_m3_out: '',
-        s5_m6_goal: '',
-        s5_m6_act: '',
-        s5_m6_out: '',
-        s5_d7_act: '',
-        s5_d7_date: '',
-        s5_d7_checker: ''
+        s5_m1_goal: '', s5_m1_act: '', s5_m1_out: '',
+        s5_m3_goal: '', s5_m3_act: '', s5_m3_out: '',
+        s5_m6_goal: '', s5_m6_act: '', s5_m6_out: '',
+        s5_d7_act: '', s5_d7_date: '', s5_d7_checker: ''
       };
     }
 
@@ -1146,7 +1227,6 @@
         const parsed = JSON.parse(raw);
         const def = getDefaultWsData();
         wsData = Object.assign({}, def, parsed);
-        // skills 하위 항목 병합 보장
         wsData.skills = Object.assign({}, def.skills);
         if (parsed.skills && typeof parsed.skills === 'object') {
           SKILL_ITEMS.forEach(item => {
@@ -1163,51 +1243,87 @@
     function saveWorksheetData() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(wsData));
-      } catch (e) {
-        // 스토리지 제한 환경에서는 메모리 상태만 유지
-      }
-      updateProgress();
+      } catch (e) {}
+      updateDashboardWidgets();
     }
 
     // =========================================================================
-    // 3. 네비게이션 (랜딩 화면 · 상단 2탭 전환 & 5단계 스텝 전환)
+    // 3. 입장 코드 인증 (sessionStorage 유지)
+    // =========================================================================
+    function checkAccessAuth() {
+      const lockScreen = document.getElementById('access-lock-screen');
+      if (!lockScreen) return;
+      try {
+        if (sessionStorage.getItem(ACCESS_SESSION_KEY) === ACCESS_CODE) {
+          lockScreen.classList.add('hidden');
+        } else {
+          lockScreen.classList.remove('hidden');
+        }
+      } catch (e) {
+        lockScreen.classList.remove('hidden');
+      }
+    }
+
+    function verifyAccessCode() {
+      const input = document.getElementById('access-code-input');
+      const errorMsg = document.getElementById('access-error-msg');
+      const card = document.getElementById('access-lock-card');
+      const lockScreen = document.getElementById('access-lock-screen');
+      if (!input) return;
+
+      const entered = (input.value || '').trim();
+      if (entered === ACCESS_CODE) {
+        try {
+          sessionStorage.setItem(ACCESS_SESSION_KEY, ACCESS_CODE);
+        } catch (e) {}
+        if (errorMsg) errorMsg.classList.add('hidden');
+        if (lockScreen) lockScreen.classList.add('hidden');
+        showToast('환영합니다! 워크숍에 입장했습니다.');
+      } else {
+        if (errorMsg) errorMsg.classList.remove('hidden');
+        if (card) {
+          card.classList.remove('animate-shake');
+          void card.offsetWidth;
+          card.classList.add('animate-shake');
+        }
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    // =========================================================================
+    // 4. 네비게이션 (Bento 홈 ↔ 메인 앱 ↔ 5단계)
     // =========================================================================
     function enterApp(tabName) {
-      const landing = document.getElementById('landing-screen');
-      const mainView = document.getElementById('main-app-view');
-      if (landing) landing.classList.add('hidden');
-      if (mainView) mainView.classList.remove('hidden');
+      document.getElementById('landing-screen').classList.add('hidden');
+      document.getElementById('main-app-view').classList.remove('hidden');
       switchTab(tabName || 'quiz');
     }
 
     function goToLanding() {
-      const landing = document.getElementById('landing-screen');
-      const mainView = document.getElementById('main-app-view');
-      if (mainView) mainView.classList.add('hidden');
-      if (landing) landing.classList.remove('hidden');
+      document.getElementById('main-app-view').classList.add('hidden');
+      document.getElementById('landing-screen').classList.remove('hidden');
+      updateDashboardWidgets();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function switchTab(tabName) {
       currentTab = tabName;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      const targetPanel = document.getElementById(`tab-${tabName}`);
-      if (targetPanel) targetPanel.classList.remove('hidden');
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('bg-white', 'text-pknu', 'font-extrabold', 'shadow-sm');
-        btn.classList.add('text-sky-100', 'font-bold', 'hover:bg-white/10');
-      });
-      const activeNav = document.getElementById(`nav-${tabName}`);
-      if (activeNav) {
-        activeNav.classList.remove('text-sky-100', 'font-bold', 'hover:bg-white/10');
-        activeNav.classList.add('bg-white', 'text-pknu', 'font-extrabold', 'shadow-sm');
-      }
-
-      if (tabName === 'worksheet') {
+      const qBtn = document.getElementById('nav-quiz');
+      const wBtn = document.getElementById('nav-worksheet');
+      if (tabName === 'quiz') {
+        qBtn.className = 'nav-btn py-2 rounded-full text-xs font-extrabold bg-white text-bento-ink shadow-sm transition flex items-center justify-center gap-1.5';
+        wBtn.className = 'nav-btn py-2 rounded-full text-xs font-bold text-bento-muted transition flex items-center justify-center gap-1.5';
+      } else {
+        wBtn.className = 'nav-btn py-2 rounded-full text-xs font-extrabold bg-white text-bento-ink shadow-sm transition flex items-center justify-center gap-1.5';
+        qBtn.className = 'nav-btn py-2 rounded-full text-xs font-bold text-bento-muted transition flex items-center justify-center gap-1.5';
         syncAllCarryOvers();
         if (currentWsStep === 4) {
-          renderRadarAndStats();
+          drawRadarCanvas();
           renderGapCandidates();
         }
       }
@@ -1224,22 +1340,63 @@
         const tab = document.getElementById(`step-tab-${i}`);
         if (!tab) continue;
         if (i === stepNum) {
-          tab.className = 'ws-step-tab flex flex-col items-center py-2 px-1 rounded-xl text-[10px] font-extrabold bg-pknu text-white shadow-sm transition';
+          tab.className = 'ws-step-tab flex flex-col items-center py-2 px-1 rounded-2xl text-[10.5px] font-extrabold bg-bento-blue text-white shadow-sm transition';
         } else {
-          tab.className = 'ws-step-tab flex flex-col items-center py-2 px-1 rounded-xl text-[10px] font-bold text-slate-500 bg-slate-50 transition';
+          tab.className = 'ws-step-tab flex flex-col items-center py-2 px-1 rounded-2xl text-[10.5px] font-bold text-bento-muted bg-bento-bg transition';
         }
       }
 
       syncAllCarryOvers();
       if (stepNum === 4) {
-        renderRadarAndStats();
-        renderGapCandidates();
+        requestAnimationFrame(() => {
+          drawRadarCanvas();
+          renderGapCandidates();
+        });
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // =========================================================================
-    // 4. 단계 간 자동 연계 (01 → 02 → 03 → 04 → 05)
+    // 5. Bento 홈 대시보드 위젯 실시간 갱신
+    // =========================================================================
+    function updateDashboardWidgets() {
+      // 워크시트 완료 단계 계산 (0~5)
+      let wsDone = 0;
+      if (wsData.s1_strength.trim() || wsData.s1_evidence.trim()) wsDone++;
+      if (wsData.s2_sector.trim() || wsData.s2_job.trim()) wsDone++;
+      if (wsData.s3_o1_name.trim() || wsData.s3_o2_name.trim()) wsDone++;
+      if (wsData.s4_priority_action.trim() || Object.values(wsData.skills).some(s => (s.reason || '').trim())) wsDone++;
+      if (wsData.s5_d7_act.trim() || wsData.s5_m1_goal.trim()) wsDone++;
+
+      // 퀴즈 풀이 개수 계산 (0~10)
+      const oxSolved = Object.keys(quizAnswers.ox).length;
+      const matchSolved = Object.keys(quizAnswers.match).length;
+      const totalQuizSolved = oxSolved + matchSolved;
+
+      // 전체 진행률 (워크시트 5단계 + 퀴즈 10문항 가중 합산)
+      const overallPct = Math.round(((wsDone * 2 + totalQuizSolved) / 20) * 100);
+
+      const pBar = document.getElementById('home-progress-bar');
+      const pTxt = document.getElementById('home-progress-text');
+      const qBadge = document.getElementById('home-quiz-badge');
+      const wBadge = document.getElementById('home-ws-badge');
+      if (pBar) pBar.style.width = `${overallPct}%`;
+      if (pTxt) pTxt.textContent = `${overallPct}%`;
+      if (qBadge) qBadge.textContent = `${totalQuizSolved}/10`;
+      if (wBadge) wBadge.textContent = `${wsDone}/5`;
+
+      // 목표 업권·직무 & 우선 보완역량 위젯 갱신
+      const jobText = [wsData.s2_sector, wsData.s2_job].filter(v => (v || '').trim()).join(' · ');
+      const sumJob = document.getElementById('home-summary-job');
+      const sumSkill = document.getElementById('home-summary-skill');
+      if (sumJob) sumJob.textContent = jobText || '미설정';
+
+      const priItem = SKILL_ITEMS.find(x => x.id === wsData.s4_priority_skill);
+      if (sumSkill) sumSkill.textContent = priItem ? priItem.label : (wsData.s2_gap.trim() || '미선택');
+    }
+
+    // =========================================================================
+    // 6. 단계 간 자동 연계 (01 → 02 → 03 → 04 → 05)
     // =========================================================================
     function getPrimaryOrgInfo() {
       const idx = wsData.s3_primary_org === 2 ? 2 : 1;
@@ -1248,47 +1405,35 @@
         rank: idx,
         name: (wsData[prefix + 'name'] || '').trim(),
         role: (wsData[prefix + 'role'] || '').trim(),
-        proc: (wsData[prefix + 'proc'] || '').trim(),
-        req: (wsData[prefix + 'req'] || '').trim()
+        proc: (wsData[prefix + 'proc'] || '').trim()
       };
     }
 
     function syncAllCarryOvers() {
-      // 01 → 02 배너
       const s1StrEl = document.getElementById('carry-s1-strength');
       const s1EvEl = document.getElementById('carry-s1-evidence');
       if (s1StrEl) s1StrEl.textContent = wsData.s1_strength.trim() || '(01단계 미작성)';
       if (s1EvEl) s1EvEl.textContent = wsData.s1_evidence.trim() || '(01단계 미작성)';
 
-      // 02 → 03 배너
       const s2JobEl = document.getElementById('carry-s2-jobfit');
       const s2GapEl = document.getElementById('carry-s2-gap');
       const jobText = [wsData.s2_sector, wsData.s2_job].filter(v => (v || '').trim()).join(' · ');
       if (s2JobEl) s2JobEl.textContent = jobText || '(02단계 미작성)';
       if (s2GapEl) s2GapEl.textContent = wsData.s2_gap.trim() || '(02단계 미작성)';
 
-      // 03 기준 기관 버튼 라벨 갱신
       const p1Btn = document.getElementById('pick-org-1');
       const p2Btn = document.getElementById('pick-org-2');
-      const o1Label = wsData.s3_o1_name.trim() ? `1순위: ${wsData.s3_o1_name.trim()}` : '1순위 기관 기준';
-      const o2Label = wsData.s3_o2_name.trim() ? `2순위: ${wsData.s3_o2_name.trim()}` : '2순위 기관 기준';
-      if (p1Btn) p1Btn.textContent = o1Label;
-      if (p2Btn) p2Btn.textContent = o2Label;
+      if (p1Btn) p1Btn.textContent = wsData.s3_o1_name.trim() ? `1순위: ${wsData.s3_o1_name.trim()}` : '1순위 기관 기준';
+      if (p2Btn) p2Btn.textContent = wsData.s3_o2_name.trim() ? `2순위: ${wsData.s3_o2_name.trim()}` : '2순위 기관 기준';
       updatePrimaryOrgButtonStyles();
 
-      // 03 → 04 배너
       const primary = getPrimaryOrgInfo();
+      const orgSummary = [primary.name, primary.role].filter(Boolean).join(' · ');
       const s3OrgEl = document.getElementById('carry-s3-org');
       const s3ProcEl = document.getElementById('carry-s3-proc');
-      const orgSummary = [primary.name, primary.role].filter(Boolean).join(' · ');
-      if (s3OrgEl) {
-        s3OrgEl.textContent = orgSummary ? `[${primary.rank}순위] ${orgSummary}` : (jobText || '(03단계에서 기관·직무를 입력하세요)');
-      }
-      if (s3ProcEl) {
-        s3ProcEl.textContent = primary.proc ? `전형: ${primary.proc}` : '공고에 필기시험이 없다면 아래에서 "해당 없음"을 체크하세요.';
-      }
+      if (s3OrgEl) s3OrgEl.textContent = orgSummary ? `[${primary.rank}순위] ${orgSummary}` : (jobText || '(03단계에서 기관·직무를 입력하세요)');
+      if (s3ProcEl) s3ProcEl.textContent = primary.proc ? `전형: ${primary.proc}` : '필기시험이 없는 전형이라면 아래에서 "해당 없음"을 체크하세요.';
 
-      // 04 → 05 배너
       const s5OrgEl = document.getElementById('carry-s5-org');
       const s5PriEl = document.getElementById('carry-s5-priority');
       const s5ActEl = document.getElementById('carry-s5-action');
@@ -1315,7 +1460,7 @@
         saveWorksheetData();
       }
       setWsStep(2);
-      showToast('01단계 강점과 근거가 02단계에 반영되었습니다.');
+      showToast('01단계 강점과 근거가 02단계에 자동 반영되었습니다.');
     }
 
     function pullStep1Evidence() {
@@ -1338,23 +1483,22 @@
         saveWorksheetData();
       }
       setWsStep(3);
-      showToast('02단계 업권·직무가 03단계에 반영되었습니다.');
+      showToast('02단계 업권·직무가 03단계에 자동 반영되었습니다.');
     }
 
     function setOrgTab(num) {
-      currentOrgTab = num;
       const f1 = document.getElementById('org-form-1');
       const f2 = document.getElementById('org-form-2');
       const t1 = document.getElementById('org-tab-1');
       const t2 = document.getElementById('org-tab-2');
       if (num === 1) {
         f1.classList.remove('hidden'); f2.classList.add('hidden');
-        t1.className = 'py-2 rounded-lg text-xs font-extrabold bg-white text-pknu shadow-sm transition';
-        t2.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 transition';
+        t1.className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-bento-ink shadow-sm transition';
+        t2.className = 'py-2 rounded-xl text-xs font-bold text-bento-muted transition';
       } else {
         f1.classList.add('hidden'); f2.classList.remove('hidden');
-        t2.className = 'py-2 rounded-lg text-xs font-extrabold bg-white text-pknu shadow-sm transition';
-        t1.className = 'py-2 rounded-lg text-xs font-bold text-slate-500 transition';
+        t2.className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-bento-ink shadow-sm transition';
+        t1.className = 'py-2 rounded-xl text-xs font-bold text-bento-muted transition';
       }
     }
 
@@ -1362,7 +1506,7 @@
       wsData.s3_primary_org = num;
       saveWorksheetData();
       syncAllCarryOvers();
-      showToast(`${num}순위 기관을 04단계 진단 기준으로 설정했습니다.`);
+      showToast(`${num}순위 기관을 04단계 진단 기준으로 선택했습니다.`);
     }
 
     function updatePrimaryOrgButtonStyles() {
@@ -1370,11 +1514,11 @@
       const p2 = document.getElementById('pick-org-2');
       if (!p1 || !p2) return;
       if (wsData.s3_primary_org === 2) {
-        p2.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 border-pknu bg-pknu text-white transition truncate';
-        p1.className = 'py-2.5 px-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-600 transition truncate';
+        p2.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-bento-blue text-white shadow-sm transition truncate';
+        p1.className = 'py-2.5 px-2 rounded-xl text-xs font-bold bg-white text-bento-muted border border-black/5 transition truncate';
       } else {
-        p1.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold border-2 border-pknu bg-pknu text-white transition truncate';
-        p2.className = 'py-2.5 px-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-600 transition truncate';
+        p1.className = 'py-2.5 px-2 rounded-xl text-xs font-extrabold bg-bento-blue text-white shadow-sm transition truncate';
+        p2.className = 'py-2.5 px-2 rounded-xl text-xs font-bold bg-white text-bento-muted border border-black/5 transition truncate';
       }
     }
 
@@ -1384,7 +1528,7 @@
     }
 
     // =========================================================================
-    // 5. STEP 04: 실시간 레이더 차트 & 6대 역량 슬라이더
+    // 7. STEP 04: 실시간 6축 Canvas 레이더 차트 & 슬라이더
     // =========================================================================
     function renderSkillSliders() {
       const container = document.getElementById('skill-sliders-container');
@@ -1396,52 +1540,52 @@
         const isNa = !!st.na;
 
         return `
-          <div id="skill-card-${item.id}" class="bg-white rounded-2xl p-4 shadow-sm border ${isNa ? 'border-slate-200 opacity-65' : 'border-slate-200/80'} space-y-3 transition">
+          <div id="skill-card-${item.id}" class="bento-card-sm p-4.5 p-4 space-y-3 transition ${isNa ? 'opacity-60' : ''}">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
-                <h4 class="text-xs font-extrabold text-slate-900">${item.label}</h4>
-                <span id="badge-gap-${item.id}" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${isNa ? 'bg-slate-100 text-slate-400' : (gap >= 2 ? 'bg-red-50 text-gapred border border-red-200' : 'bg-blue-50 text-pknu')}">
+                <h4 class="text-xs font-extrabold text-bento-ink">${item.label}</h4>
+                <span id="badge-gap-${item.id}" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${isNa ? 'bg-slate-100 text-slate-400' : (gap >= 2 ? 'bg-rose-50 text-bento-cur' : 'bg-[#0071E3]/10 text-bento-blue')}">
                   ${isNa ? '해당 없음' : `격차 ${gap}점`}
                 </span>
               </div>
-              <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 cursor-pointer select-none">
+              <label class="flex items-center gap-1.5 text-[11px] font-bold text-bento-muted cursor-pointer select-none">
                 <input type="checkbox" ${isNa ? 'checked' : ''} onchange="toggleSkillNa('${item.id}')" class="w-3.5 h-3.5 rounded accent-slate-600">
                 <span>해당 없음</span>
               </label>
             </div>
 
             <div class="${isNa ? 'pointer-events-none opacity-45' : ''} space-y-2.5">
-              <!-- 현재 역량 -->
+              <!-- 현재 역량 슬라이더 -->
               <div>
                 <div class="flex justify-between items-center text-[11px] mb-1">
-                  <span class="font-bold text-gapred">현재 역량</span>
-                  <span id="val-cur-${item.id}" class="font-black text-gapred">${st.cur}점</span>
+                  <span class="font-bold text-bento-cur">현재 역량</span>
+                  <span id="val-cur-${item.id}" class="font-extrabold text-bento-cur">${st.cur}점</span>
                 </div>
                 <input type="range" min="1" max="5" step="1" value="${st.cur}"
                   oninput="updateSkillVal('${item.id}', 'cur', this.value)"
-                  class="slider-red w-full cursor-pointer">
-                <p id="guide-cur-${item.id}" class="text-[10.5px] text-slate-500 bg-slate-50 rounded-lg px-2.5 py-1.5 mt-1 leading-snug">
+                  class="slider-cur w-full cursor-pointer">
+                <p id="guide-cur-${item.id}" class="text-[10.5px] text-bento-muted bg-bento-bg rounded-xl px-3 py-1.5 mt-1 leading-snug">
                   ${item.levels[st.cur]}
                 </p>
               </div>
 
-              <!-- 목표 역량 -->
+              <!-- 목표 역량 슬라이더 -->
               <div>
                 <div class="flex justify-between items-center text-[11px] mb-1">
-                  <span class="font-bold text-gapgold">목표 역량 (공고 기준)</span>
-                  <span id="val-tgt-${item.id}" class="font-black text-gapgold">${st.tgt}점</span>
+                  <span class="font-bold text-bento-tgt">목표 역량 (공고 기준)</span>
+                  <span id="val-tgt-${item.id}" class="font-extrabold text-bento-tgt">${st.tgt}점</span>
                 </div>
                 <input type="range" min="1" max="5" step="1" value="${st.tgt}"
                   oninput="updateSkillVal('${item.id}', 'tgt', this.value)"
-                  class="slider-gold w-full cursor-pointer">
+                  class="slider-tgt w-full cursor-pointer">
               </div>
 
               <!-- 현재 점수 근거 1줄 -->
               <div>
                 <input type="text" value="${escapeAttr(st.reason)}"
                   oninput="updateSkillReason('${item.id}', this.value)"
-                  placeholder="현재 점수의 근거를 한 줄로 적으세요 (예: 상품 비교표 작성 경험 있음)"
-                  class="w-full text-[11px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-pknu focus:bg-white">
+                  placeholder="현재 점수의 근거를 한 줄로 적으세요"
+                  class="bento-input w-full text-[11.5px] px-3 py-2">
               </div>
             </div>
           </div>
@@ -1467,10 +1611,10 @@
       const badgeEl = document.getElementById(`badge-gap-${id}`);
       if (badgeEl && !st.na) {
         badgeEl.textContent = `격차 ${gap}점`;
-        badgeEl.className = `text-[10px] font-extrabold px-2 py-0.5 rounded-full ${gap >= 2 ? 'bg-red-50 text-gapred border border-red-200' : 'bg-blue-50 text-pknu'}`;
+        badgeEl.className = `text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${gap >= 2 ? 'bg-rose-50 text-bento-cur' : 'bg-[#0071E3]/10 text-bento-blue'}`;
       }
 
-      renderRadarAndStats();
+      drawRadarCanvas();
       renderGapCandidates();
       saveWorksheetData();
     }
@@ -1481,7 +1625,7 @@
         wsData.s4_priority_skill = '';
       }
       renderSkillSliders();
-      renderRadarAndStats();
+      drawRadarCanvas();
       renderGapCandidates();
       saveWorksheetData();
     }
@@ -1491,13 +1635,26 @@
       saveWorksheetData();
     }
 
-    function renderRadarAndStats() {
-      const svg = document.getElementById('skill-radar-svg');
-      if (!svg) return;
+    // HTML5 Canvas 기반 고해상도(DPR 대응) 6축 레이더 차트 렌더링
+    function drawRadarCanvas() {
+      const canvas = document.getElementById('skill-radar-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
 
-      const cx = 170;
-      const cy = 140;
-      const maxR = 96;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width > 0 ? rect.width : 320;
+      const height = rect.height > 0 ? rect.height : 270;
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      const cx = width / 2;
+      const cy = height / 2;
+      const maxR = Math.min(width, height) * 0.34;
       const n = SKILL_ITEMS.length;
 
       function getPoint(idx, level) {
@@ -1509,39 +1666,50 @@
         };
       }
 
-      let svgHtml = '';
-
       // 1~5단계 배경 육각형 그리드
       for (let lv = 5; lv >= 1; lv--) {
-        const pts = [];
+        ctx.beginPath();
         for (let i = 0; i < n; i++) {
           const p = getPoint(i, lv);
-          pts.push(`${p.x.toFixed(1)},${p.y.toFixed(1)}`);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
         }
-        const fill = lv % 2 === 0 ? '#f8fafc' : '#ffffff';
-        svgHtml += `<polygon points="${pts.join(' ')}" fill="${fill}" stroke="#cbd5e1" stroke-width="${lv === 5 ? 1.4 : 0.8}" />`;
+        ctx.closePath();
+        ctx.fillStyle = lv % 2 === 0 ? '#F5F5F7' : '#FFFFFF';
+        ctx.fill();
+        ctx.strokeStyle = lv === 5 ? '#CBD5E1' : '#E2E8F0';
+        ctx.lineWidth = lv === 5 ? 1.2 : 0.8;
+        ctx.stroke();
       }
 
-      // 축 선 및 눈금 숫자
+      // 중심에서 각 꼭짓점으로 이어지는 축선
       for (let i = 0; i < n; i++) {
         const p = getPoint(i, 5);
-        svgHtml += `<line x1="${cx}" y1="${cy}" x2="${p.x.toFixed(1)}" y2="${p.y.toFixed(1)}" stroke="#cbd5e1" stroke-width="0.9" />`;
-      }
-      for (let lv = 1; lv <= 5; lv++) {
-        const yPos = cy - (lv / 5) * maxR + 3;
-        svgHtml += `<text x="${cx + 4}" y="${yPos.toFixed(1)}" font-size="9" fill="#94a3b8" font-weight="700">${lv}</text>`;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
       }
 
-      // 목표 역량 및 현재 역량 폴리곤 계산
-      const tgtPts = [];
-      const curPts = [];
-      const tgtDots = [];
-      const curDots = [];
+      // 눈금 숫자 (1~5)
+      ctx.font = '700 9px Pretendard, sans-serif';
+      ctx.fillStyle = '#94A3B8';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      for (let lv = 1; lv <= 5; lv++) {
+        const yPos = cy - (lv / 5) * maxR;
+        ctx.fillText(String(lv), cx + 4, yPos);
+      }
 
       let activeCount = 0;
       let curSum = 0;
       let tgtSum = 0;
       let maxGap = 0;
+
+      const tgtPoints = [];
+      const curPoints = [];
 
       SKILL_ITEMS.forEach((item, idx) => {
         const st = wsData.skills[item.id] || { cur: item.defaultCur, tgt: item.defaultTgt, na: false };
@@ -1556,40 +1724,77 @@
           if (gap > maxGap) maxGap = gap;
         }
 
-        const tp = getPoint(idx, tgtVal);
-        const cp = getPoint(idx, curVal);
-        tgtPts.push(`${tp.x.toFixed(1)},${tp.y.toFixed(1)}`);
-        curPts.push(`${cp.x.toFixed(1)},${cp.y.toFixed(1)}`);
-
-        if (!st.na) {
-          tgtDots.push(`<circle cx="${tp.x.toFixed(1)}" cy="${tp.y.toFixed(1)}" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1.5" />`);
-          curDots.push(`<circle cx="${cp.x.toFixed(1)}" cy="${cp.y.toFixed(1)}" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5" />`);
-        }
+        tgtPoints.push({ pt: getPoint(idx, tgtVal), na: st.na });
+        curPoints.push({ pt: getPoint(idx, curVal), na: st.na });
       });
 
-      svgHtml += `<polygon points="${tgtPts.join(' ')}" fill="rgba(217, 119, 6, 0.16)" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round" />`;
-      svgHtml += `<polygon points="${curPts.join(' ')}" fill="rgba(220, 38, 38, 0.22)" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round" />`;
-      svgHtml += tgtDots.join('') + curDots.join('');
+      // 목표 역량 폴리곤 (#D97706)
+      ctx.beginPath();
+      tgtPoints.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.pt.x, p.pt.y);
+        else ctx.lineTo(p.pt.x, p.pt.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(217, 119, 6, 0.16)';
+      ctx.fill();
+      ctx.strokeStyle = '#D97706';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // 현재 역량 폴리곤 (#E11D48)
+      ctx.beginPath();
+      curPoints.forEach((p, i) => {
+        if (i === 0) ctx.moveTo(p.pt.x, p.pt.y);
+        else ctx.lineTo(p.pt.x, p.pt.y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(225, 29, 72, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = '#E11D48';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // 꼭짓점 포인트 그리기
+      tgtPoints.forEach(p => {
+        if (p.na) return;
+        ctx.beginPath();
+        ctx.arc(p.pt.x, p.pt.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = '#D97706';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+      curPoints.forEach(p => {
+        if (p.na) return;
+        ctx.beginPath();
+        ctx.arc(p.pt.x, p.pt.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#E11D48';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
 
       // 6개 축 라벨
+      ctx.font = '700 11px Pretendard, sans-serif';
       SKILL_ITEMS.forEach((item, idx) => {
         const st = wsData.skills[item.id] || { na: false };
         const angle = (Math.PI * 2 * idx) / n - Math.PI / 2;
         const labelR = maxR + 24;
-        let lx = cx + labelR * Math.cos(angle);
+        const lx = cx + labelR * Math.cos(angle);
         let ly = cy + labelR * Math.sin(angle);
-        let anchor = 'middle';
-        if (Math.cos(angle) > 0.25) anchor = 'start';
-        else if (Math.cos(angle) < -0.25) anchor = 'end';
+
+        if (Math.cos(angle) > 0.25) ctx.textAlign = 'left';
+        else if (Math.cos(angle) < -0.25) ctx.textAlign = 'right';
+        else ctx.textAlign = 'center';
+
         if (idx === 0) ly -= 2;
-        if (idx === 3) ly += 8;
+        if (idx === 3) ly += 4;
 
-        const textColor = st.na ? '#94a3b8' : '#1e293b';
-        const suffix = st.na ? ' (제외)' : '';
-        svgHtml += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" font-size="11" font-weight="800" fill="${textColor}">${item.shortLabel}${suffix}</text>`;
+        ctx.fillStyle = st.na ? '#94A3B8' : '#1D1D1F';
+        ctx.fillText(item.shortLabel + (st.na ? '(제외)' : ''), lx, ly);
       });
-
-      svg.innerHTML = svgHtml;
 
       // 요약 수치 갱신
       const curAvgEl = document.getElementById('stat-cur-avg');
@@ -1620,7 +1825,7 @@
         .sort((a, b) => b.gap - a.gap);
 
       if (!ranked.length) {
-        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">모든 항목이 '해당 없음'으로 제외되었습니다.</p>`;
+        listEl.innerHTML = `<p class="text-xs text-bento-muted text-center py-3">모든 항목이 '해당 없음'으로 제외되었습니다.</p>`;
         return;
       }
 
@@ -1634,21 +1839,21 @@
         const isRecommended = r.gap === topGap && r.gap > 0;
         return `
           <button type="button" onclick="selectPrioritySkill('${r.id}')"
-            class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl border text-left transition ${
+            class="bento-interactive w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border text-left transition ${
               isSelected
-                ? 'bg-pknu text-white border-pknu shadow-sm'
-                : 'bg-slate-50 text-slate-700 border-slate-200 hover:border-pknu/40'
+                ? 'bg-bento-blue text-white border-bento-blue shadow-sm'
+                : 'bg-bento-bg text-bento-ink border-transparent hover:border-bento-blue/30'
             }">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-black shrink-0 ${isSelected ? 'bg-white text-pknu' : 'bg-slate-200 text-slate-600'}">
+              <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold shrink-0 ${isSelected ? 'bg-white text-bento-blue' : 'bg-white text-bento-muted'}">
                 ${idx + 1}
               </span>
-              <span class="text-xs font-extrabold truncate">${r.label}</span>
-              ${isRecommended ? `<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded ${isSelected ? 'bg-amber-400 text-slate-900' : 'bg-red-100 text-gapred'}">추천</span>` : ''}
+              <span class="text-xs font-bold truncate">${r.label}</span>
+              ${isRecommended ? `<span class="text-[9.5px] font-extrabold px-1.5 py-0.5 rounded-full ${isSelected ? 'bg-amber-300 text-bento-ink' : 'bg-rose-100 text-bento-cur'}">추천</span>` : ''}
             </div>
             <div class="flex items-center gap-1.5 text-[11px] font-bold shrink-0">
-              <span class="${isSelected ? 'text-sky-200' : 'text-slate-400'}">${r.cur}→${r.tgt}</span>
-              <span class="px-1.5 py-0.5 rounded-md ${isSelected ? 'bg-white/20 text-white' : 'bg-white border border-slate-200 text-slate-800'}">
+              <span class="${isSelected ? 'text-sky-100' : 'text-bento-muted'}">${r.cur}→${r.tgt}</span>
+              <span class="px-2 py-0.5 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-white text-bento-ink'}">
                 ${r.gap > 0 ? `+${r.gap}` : r.gap}
               </span>
             </div>
@@ -1680,22 +1885,22 @@
       }
       saveWorksheetData();
       setWsStep(5);
-      showToast('우선 보완역량과 행동이 05단계 로드맵에 반영되었습니다!');
+      showToast('우선 보완역량과 행동이 05단계 로드맵에 반영되었습니다.');
     }
 
     // =========================================================================
-    // 6. 인터랙티브 퀴즈 (오프닝 OX 5문항 + 트렌드 매칭 5문항)
+    // 8. 인터랙티브 퀴즈 (오프닝 OX 5문항 + 트렌드 매칭 5문항)
     // =========================================================================
     function setQuizMode(mode) {
       currentQuizMode = mode;
       const oxBtn = document.getElementById('quiz-mode-ox');
       const mBtn = document.getElementById('quiz-mode-match');
       if (mode === 'ox') {
-        oxBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition bg-pknu text-white';
-        mBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition text-slate-500';
+        oxBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition bg-bento-blue text-white shadow-sm';
+        mBtn.className = 'py-2.5 rounded-xl text-xs font-bold transition text-bento-muted';
       } else {
-        mBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition bg-pknu text-white';
-        oxBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition text-slate-500';
+        mBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold transition bg-bento-blue text-white shadow-sm';
+        oxBtn.className = 'py-2.5 rounded-xl text-xs font-bold transition text-bento-muted';
       }
       renderQuizList();
     }
@@ -1723,15 +1928,15 @@
           buttonsHtml = `
             <div class="grid grid-cols-2 gap-2.5 pt-1">
               ${['O', 'X'].map(opt => {
-                let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:border-pknu';
+                let cls = 'bg-bento-bg border-transparent text-bento-ink hover:border-bento-blue/40';
                 if (isAnswered) {
-                  if (opt === q.answer) cls = 'bg-emerald-600 border-emerald-600 text-white shadow-sm';
-                  else if (opt === picked) cls = 'bg-rose-600 border-rose-600 text-white';
-                  else cls = 'bg-slate-50 border-slate-200 text-slate-300';
+                  if (opt === q.answer) cls = 'bg-bento-emerald border-bento-emerald text-white shadow-sm';
+                  else if (opt === picked) cls = 'bg-bento-cur border-bento-cur text-white';
+                  else cls = 'bg-bento-bg border-transparent text-slate-300';
                 }
                 return `
                   <button type="button" onclick="selectQuizAnswer('${q.id}', '${opt}')"
-                    class="py-3 rounded-xl border-2 text-base font-black transition active:scale-95 ${cls}">
+                    class="bento-interactive py-3 rounded-2xl border-2 text-base font-extrabold transition ${cls}">
                     ${opt}
                   </button>
                 `;
@@ -1742,15 +1947,15 @@
           buttonsHtml = `
             <div class="space-y-2 pt-1">
               ${q.options.map((optText, idx) => {
-                let cls = 'bg-slate-50 border-slate-200 text-slate-700 hover:border-pknu';
+                let cls = 'bg-bento-bg border-transparent text-bento-ink hover:border-bento-blue/40';
                 if (isAnswered) {
-                  if (idx === q.answer) cls = 'bg-emerald-600 border-emerald-600 text-white shadow-sm';
-                  else if (idx === picked) cls = 'bg-rose-600 border-rose-600 text-white';
-                  else cls = 'bg-slate-50 border-slate-200 text-slate-400';
+                  if (idx === q.answer) cls = 'bg-bento-emerald border-bento-emerald text-white shadow-sm';
+                  else if (idx === picked) cls = 'bg-bento-cur border-bento-cur text-white';
+                  else cls = 'bg-bento-bg border-transparent text-slate-400';
                 }
                 return `
                   <button type="button" onclick="selectQuizAnswer('${q.id}', ${idx})"
-                    class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs font-bold transition active:scale-[0.99] ${cls}">
+                    class="bento-interactive w-full text-left px-3.5 py-3 rounded-2xl border text-xs font-bold transition ${cls}">
                     ${optText}
                   </button>
                 `;
@@ -1760,25 +1965,25 @@
         }
 
         const revealHtml = isAnswered ? `
-          <div class="mt-3 p-3.5 rounded-xl border ${isCorrect ? 'bg-emerald-50/80 border-emerald-200' : 'bg-rose-50/80 border-rose-200'} space-y-1.5">
+          <div class="mt-3 p-3.5 rounded-2xl ${isCorrect ? 'bg-emerald-50/90' : 'bg-rose-50/90'} space-y-1.5">
             <div class="flex items-center gap-1.5 text-xs font-extrabold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
               <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
               <span>${isCorrect ? '정답입니다!' : '다시 확인해 보세요.'} ${currentQuizMode === 'ox' ? `(${q.answer} · ${q.headline})` : `(${q.options[q.answer]})`}</span>
             </div>
-            <p class="text-[11.5px] text-slate-700 leading-relaxed">${q.reason}</p>
-            <p class="text-[10px] text-slate-400 pt-0.5">${q.source}</p>
+            <p class="text-[11.5px] text-bento-ink leading-relaxed">${q.reason}</p>
+            <p class="text-[10px] text-bento-muted pt-0.5">${q.source}</p>
           </div>
         ` : '';
 
         return `
-          <article class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/70 space-y-2.5">
+          <article class="bento-card-sm p-5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold text-pknu bg-pknu-soft px-2.5 py-0.5 rounded-full">${currentQuizMode === 'ox' ? '오프닝 OX' : '트렌드 매칭'} ${q.num}</span>
-              ${isAnswered ? `<span class="text-[10px] font-extrabold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? '맞춤' : '오답'}</span>` : '<span class="text-[10px] font-bold text-slate-400">팀 의논 후 선택</span>'}
+              <span class="text-[10.5px] font-extrabold text-bento-blue bg-[#0071E3]/10 px-2.5 py-0.5 rounded-full">${currentQuizMode === 'ox' ? '오프닝 OX' : '트렌드 매칭'} ${q.num}</span>
+              ${isAnswered ? `<span class="text-[10.5px] font-extrabold ${isCorrect ? 'text-emerald-600' : 'text-bento-cur'}">${isCorrect ? '정답' : '오답'}</span>` : '<span class="text-[10.5px] font-semibold text-bento-muted">팀 의논 후 선택</span>'}
             </div>
-            <h3 class="text-sm font-extrabold text-slate-900">${q.title}</h3>
-            <p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-3 leading-relaxed">${q.scenario}</p>
-            <p class="text-xs font-extrabold text-slate-900 leading-snug">Q. ${q.question}</p>
+            <h3 class="text-sm font-extrabold text-bento-ink">${q.title}</h3>
+            <p class="text-xs text-bento-muted bg-bento-bg rounded-2xl p-3.5 leading-relaxed">${q.scenario}</p>
+            <p class="text-xs font-extrabold text-bento-ink leading-snug pt-0.5">Q. ${q.question}</p>
             ${buttonsHtml}
             ${revealHtml}
           </article>
@@ -1789,16 +1994,18 @@
     function selectQuizAnswer(quizId, val) {
       quizAnswers[currentQuizMode][quizId] = val;
       renderQuizList();
+      updateDashboardWidgets();
     }
 
     function resetCurrentQuiz() {
       quizAnswers[currentQuizMode] = {};
       renderQuizList();
+      updateDashboardWidgets();
       showToast('퀴즈를 초기화했습니다.');
     }
 
     // =========================================================================
-    // 7. 입력 바인딩, 진행률, 리포트 생성 · 공유 · 메일 · 복사 · 인쇄
+    // 9. 입력 바인딩 및 리포트 생성 · 공유 · 메일 · 복사 · 인쇄
     // =========================================================================
     function initWorksheetBindings() {
       document.querySelectorAll('.ws-input').forEach(el => {
@@ -1815,25 +2022,10 @@
       });
 
       renderSkillSliders();
-      renderRadarAndStats();
+      drawRadarCanvas();
       renderGapCandidates();
       syncAllCarryOvers();
-      updateProgress();
-    }
-
-    function updateProgress() {
-      let done = 0;
-      if (wsData.s1_strength.trim() || wsData.s1_evidence.trim()) done++;
-      if (wsData.s2_sector.trim() || wsData.s2_job.trim()) done++;
-      if (wsData.s3_o1_name.trim() || wsData.s3_o2_name.trim()) done++;
-      if (wsData.s4_priority_action.trim() || Object.values(wsData.skills).some(s => (s.reason || '').trim())) done++;
-      if (wsData.s5_d7_act.trim() || wsData.s5_m1_goal.trim()) done++;
-
-      const pct = Math.round((done / 5) * 100);
-      const bar = document.getElementById('progress-bar');
-      const txt = document.getElementById('progress-text');
-      if (bar) bar.style.width = `${pct}%`;
-      if (txt) txt.textContent = `${pct}% (${done}/5 단계)`;
+      updateDashboardWidgets();
     }
 
     function generatePlainReportText() {
@@ -1851,38 +2043,38 @@
         '[2027 금융권 취업전략 개인 리포트]',
         `작성자: ${v(wsData.name)} (${v(wsData.dept)} ${v(wsData.grade)})`,
         '',
-        '■ STEP 01. 나의 전공과 강점 발견',
+        '1. 나의 전공과 강점 발견',
         `- 전공·관심 분야: ${v(wsData.s1_major)}`,
         `- 수업·활동 경험: ${v(wsData.s1_exp)}`,
-        `- 직접 한 행동: ${v(wsData.s1_action)}`,
+        `- 내가 직접 한 행동: ${v(wsData.s1_action)}`,
         `- 결과와 확인 근거: ${v(wsData.s1_evidence)}`,
-        `- 금융 직무 강점: ${v(wsData.s1_strength)}`,
+        `- 금융 직무에 쓸 강점: ${v(wsData.s1_strength)}`,
         '',
-        '■ STEP 02. My Financial Job Fit',
+        '2. My Financial Job Fit',
         `- 희망 업권 / 목표 직무: ${v(wsData.s2_sector)} / ${v(wsData.s2_job)}`,
         `- 주요 업무: ${v(wsData.s2_task)}`,
         `- 지식(K): ${v(wsData.s2_k)}`,
         `- 기술(S): ${v(wsData.s2_s)}`,
         `- 태도(A): ${v(wsData.s2_a)}`,
-        `- 보여줄 증거: ${v(wsData.s2_evidence)}`,
+        `- 내가 보여줄 증거: ${v(wsData.s2_evidence)}`,
         `- 우선 보완역량: ${v(wsData.s2_gap)}`,
         '',
-        '■ STEP 03. 나의 목표 금융기관 분석',
-        `- [1순위] ${v(wsData.s3_o1_name)} (${v(wsData.s3_o1_role)}) | 전형: ${v(wsData.s3_o1_proc)} | 우대: ${v(wsData.s3_o1_pref)}`,
-        `- [2순위] ${v(wsData.s3_o2_name)} (${v(wsData.s3_o2_role)}) | 전형: ${v(wsData.s3_o2_proc)} | 우대: ${v(wsData.s3_o2_pref)}`,
+        '3. 나의 목표 금융기관 분석',
+        `- 1순위: ${v(wsData.s3_o1_name)} (${v(wsData.s3_o1_role)}) | 전형: ${v(wsData.s3_o1_proc)} | 우대: ${v(wsData.s3_o1_pref)}`,
+        `- 2순위: ${v(wsData.s3_o2_name)} (${v(wsData.s3_o2_role)}) | 전형: ${v(wsData.s3_o2_proc)} | 우대: ${v(wsData.s3_o2_pref)}`,
         `- 진단 기준 기관: ${primary.rank}순위 ${v(primary.name)} (${v(primary.role)})`,
         '',
-        '■ STEP 04. My Financial Skill Gap',
+        '4. My Financial Skill Gap',
         skillLines,
         `- 최종 선택 우선 보완역량: ${priItem ? priItem.label : '(미선택)'}`,
         `- 우선 보완 행동: ${v(wsData.s4_priority_action)}`,
         '',
-        '■ STEP 05. My 2027 Financial Career Roadmap',
-        `- [1개월] 목표: ${v(wsData.s5_m1_goal)} / 행동: ${v(wsData.s5_m1_act)} / 결과물: ${v(wsData.s5_m1_out)}`,
-        `- [3개월] 목표: ${v(wsData.s5_m3_goal)} / 행동: ${v(wsData.s5_m3_act)} / 결과물: ${v(wsData.s5_m3_out)}`,
-        `- [6개월] 목표: ${v(wsData.s5_m6_goal)} / 행동: ${v(wsData.s5_m6_act)} / 결과물: ${v(wsData.s5_m6_out)}`,
+        '5. My 2027 Financial Career Roadmap',
+        `- 1개월: 목표(${v(wsData.s5_m1_goal)}) / 행동(${v(wsData.s5_m1_act)}) / 결과물(${v(wsData.s5_m1_out)})`,
+        `- 3개월: 목표(${v(wsData.s5_m3_goal)}) / 행동(${v(wsData.s5_m3_act)}) / 결과물(${v(wsData.s5_m3_out)})`,
+        `- 6개월: 목표(${v(wsData.s5_m6_goal)}) / 행동(${v(wsData.s5_m6_act)}) / 결과물(${v(wsData.s5_m6_out)})`,
         '',
-        '★ 7일 실천 약속',
+        '[7일 실행 약속]',
         `- 첫 행동(결과물): ${v(wsData.s5_d7_act)}`,
         `- 마감일: ${v(wsData.s5_d7_date)} / 확인해 줄 사람: ${v(wsData.s5_d7_checker)}`
       ].join('\n');
@@ -1892,7 +2084,7 @@
       const body = document.getElementById('report-preview-body');
       const plain = generatePlainReportText();
       if (body) {
-        body.innerHTML = `<pre class="whitespace-pre-wrap font-sans text-[11.5px] leading-relaxed text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">${escapeHtml(plain)}</pre>`;
+        body.innerHTML = `<pre class="whitespace-pre-wrap font-sans text-[11.5px] leading-relaxed text-bento-ink bg-white p-4 rounded-2xl border border-black/5 shadow-sm">${escapeHtml(plain)}</pre>`;
       }
       document.getElementById('report-modal').classList.remove('hidden');
     }
@@ -1948,8 +2140,8 @@
       const plain = generatePlainReportText();
       if (printArea) {
         printArea.innerHTML = `
-          <h1 style="font-size:18px;font-weight:900;color:#0e3a6d;margin-bottom:12px;">2027 금융권 취업전략 개인 리포트</h1>
-          <pre style="white-space:pre-wrap;font-family:'Noto Sans KR',sans-serif;font-size:11.5px;line-height:1.7;">${escapeHtml(plain)}</pre>
+          <h1 style="font-size:18px;font-weight:800;color:#1D1D1F;margin-bottom:12px;">2027 금융권 취업전략 개인 리포트</h1>
+          <pre style="white-space:pre-wrap;font-family:Pretendard,sans-serif;font-size:11.5px;line-height:1.7;">${escapeHtml(plain)}</pre>
         `;
       }
       window.print();
@@ -1986,29 +2178,33 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     function escapeAttr(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
     // =========================================================================
-    // 8. 앱 초기화
+    // 10. 앱 초기화 및 반응형 Canvas 리사이즈 대응
     // =========================================================================
+    window.addEventListener('resize', () => {
+      if (currentTab === 'worksheet' && currentWsStep === 4) {
+        drawRadarCanvas();
+      }
+    });
+
     window.addEventListener('DOMContentLoaded', () => {
+      checkAccessAuth();
+      const codeInput = document.getElementById('access-code-input');
+      if (codeInput) {
+        codeInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') verifyAccessCode();
+        });
+      }
       loadWorksheetData();
       initWorksheetBindings();
       renderQuizList();
-      const reportBtn = document.getElementById('btn-open-report');
-      if (reportBtn) reportBtn.addEventListener('click', openReportModal);
     });
   </script>
 </body>
